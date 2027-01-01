@@ -9,6 +9,10 @@ be compared with ``--compare``:
     python experiments/guidance_ablation.py --out run2.json
     python experiments/guidance_ablation.py --compare run1.json run2.json
 
+``--heldout`` uses ``heldout_cases.json`` instead: texts written after the
+guidance was developed, with their scoring rules fixed before any run.
+``--score`` applies those rules to recorded runs.
+
 Needs the ``huggingface`` extra.
 """
 
@@ -16,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from importlib import resources
 from pathlib import Path
 from typing import Any
@@ -47,6 +52,8 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--out", type=Path, default=Path("guidance_ablation.json"))
     parser.add_argument("--compare", nargs=2, type=Path, metavar=("A", "B"))
+    parser.add_argument("--heldout", action="store_true")
+    parser.add_argument("--score", nargs="+", type=Path, metavar="RUN")
     parser.add_argument("--variants", default=",".join(VARIANTS))
     parser.add_argument("--case", help="Run one case by id.")
     parser.add_argument("--beam-width", type=int, default=3)
@@ -73,6 +80,60 @@ def load_cases() -> list[dict[str, str]]:
     return [*cases, *json.loads(transfer.read_text(encoding="utf-8")), DUEL]
 
 
+def load_heldout() -> list[dict[str, Any]]:
+    """Return the held-out cases with their scoring rules."""
+    path = Path(__file__).with_name("heldout_cases.json")
+    cases: list[dict[str, Any]] = json.loads(path.read_text(encoding="utf-8"))
+    return cases
+
+
+def score_answer(case: dict[str, Any], text: str) -> dict[str, bool]:
+    """Apply the fixed rules of a held-out case to one answer.
+
+    ``correct``: every required detail is present. ``mixed``: a detail of
+    another fact of the text appears. ``invented``: a number, or a capitalized
+    word after the first, is in neither the text nor the question. ``cut``: no
+    final punctuation.
+    """
+    lowered = text.lower()
+
+    def has(term: str) -> bool:
+        return re.search(rf"\b{re.escape(term.lower())}", lowered) is not None
+
+    source = set(re.findall(r"\w+", f"{case['context']} {case['query']}".lower()))
+    words = re.findall(r"\w+", text)
+    invented = any(
+        word.lower() not in source
+        for index, word in enumerate(words)
+        if word[0].isdigit() or (index and word[0].isupper())
+    )
+    correct = all(any(has(option) for option in group) for group in case["required"])
+    mixed = any(has(term) for term in case["foreign"])
+    return {
+        "correct": correct,
+        "clean": correct and not mixed and not invented,
+        "mixed": mixed,
+        "invented": invented,
+        "cut": not text.rstrip().endswith((".", "!")),
+    }
+
+
+def score(paths: list[Path]) -> None:
+    """Print the totals per variant of one or more held-out runs."""
+    cases = {case["id"]: case for case in load_heldout()}
+    rows = [row for path in paths for row in json.loads(path.read_text(encoding="utf-8"))]
+    for sentences in (1, 2):
+        for variant in VARIANTS:
+            scores = [
+                score_answer(cases[row["case"]], row["text"])
+                for row in rows
+                if row["variant"] == variant and cases[row["case"]]["sentences"] == sentences
+            ]
+            if scores:
+                totals = {name: sum(item[name] for item in scores) for name in scores[0]}
+                print(f"{sentences}-sentence {variant:8} n={len(scores)} {totals}")
+
+
 def compare(left: Path, right: Path) -> None:
     """Report whether two runs gave the same answers and the same scores."""
     runs = [
@@ -97,6 +158,10 @@ def main() -> None:
         compare(*args.compare)
         return
 
+    if args.score:
+        score(args.score)
+        return
+
     import torch
     from transformers import GPT2LMHeadModel, GPT2Tokenizer
 
@@ -110,7 +175,7 @@ def main() -> None:
     decoder = VextorDecoder(HuggingFaceModel(model, "cpu"), HuggingFaceTokenizerAdapter(tokenizer))
 
     rows: list[dict[str, Any]] = []
-    for case in load_cases():
+    for case in load_heldout() if args.heldout else load_cases():
         if args.case and case["id"] != args.case:
             continue
         for variant in args.variants.split(","):
