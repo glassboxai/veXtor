@@ -122,3 +122,40 @@ Manual, non-blind labels by the author of the change.
 
 The bundled questions come from three short texts that were used to develop
 the guidance, so they are not an independent test.
+
+## Held-out texts
+
+30 questions on 11 invented texts
+([`heldout_cases.json`](../experiments/heldout_cases.json)). Texts, questions
+and scoring rules were committed before any run on them, and were not changed
+afterwards. 24 questions need one sentence and 6 need two.
+Run with `--heldout`, then `--score`.
+
+*Clean* means that the requested detail is present and that the rules find no
+detail of another fact, and no number or name absent from the text.
+
+| Alpha | Variant | Correct, 1 sentence (24) | Clean, 1 sentence (24) | Correct, 2 sentences (6) | Cut (30) |
+| --- | --- | --- | --- | --- | --- |
+| 0.9 to 0.2 (library) | `base` | 23 | 17 | 3 | 4 |
+| | `rescore` | 22 | 22 | 1 | 0 |
+| | `novelty` | 22 | 16 | 2 | 4 |
+| | `both` | 21 | 21 | 1 | 0 |
+| 0.3 to 0.1 (demos) | `base` | 23 | 22 | 2 | 0 |
+| | `rescore` | 23 | 22 | 2 | 0 |
+| | `novelty` | 23 | 21 | 2 | 0 |
+| | `both` | 23 | 22 | 2 | 0 |
+
+- **`rescore` is confirmed with the library defaults**, with a cost: answers
+  stop earlier, so two of the three correct two-sentence answers lose their
+  second half (`orchestra_two_people`, `reactor_two_use`).
+- **Alpha matters as much as the switch.** The demo values give 22 clean
+  answers even without it. With them, `rescore` changes only two answers; it
+  removes an invented university from `vaccine_leader` and a repetition from
+  `library_app_release`, and loses nothing.
+- **`novelty` and `both` are not supported:** neither beats `rescore`.
+- **The rules are imperfect.** They count "Dr" as an invented name
+  (`vaccine_leader`), and miss the wrong "one ton" in the `base` answer of
+  `farm_honey` and the invented "family" in the `rescore` answer of
+  `farm_panels`. These do not change the conclusions.
+
+The set is small, and its short invented texts resemble the development ones.

@@ -18,8 +18,11 @@ graph-only path, whose score is an accumulated sum, nor change one-beam search.
 is uncovered by the anchor, instead of looking only at the last word.
 
 Measurements are in the
-[evaluation](../evaluation-finished-beams.md). They support making the first
-switch the default in a new version. They do not yet support the second:
-alone it is unreliable, and answers that need two sentences were not tested.
+[evaluation](../evaluation-finished-beams.md). On held-out texts the first
+switch raises clean one-sentence answers from 17 to 22 of 24 with the library
+defaults, but shortens some answers that need two sentences. Alpha 0.3 to 0.1,
+already used by the demos, reaches 22 on its own, and there the switch loses
+nothing. This supports adopting both together in a new version. The second
+switch is not supported: it does not beat the first.
 Adopting either changes FR-DEC-6 or FR-DEC-10 and needs the maintainer's
 approval. Neither improves evidence retrieval, so wrong-fact answers remain.
