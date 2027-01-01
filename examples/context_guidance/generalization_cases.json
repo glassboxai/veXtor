@@ -1,0 +1,5 @@
+[
+  {"id":"sensor_detail", "query":"What does the coastal sensor measure?", "context":"The coastal sensor was installed in 2041.\n\nThe sensor measures salinity in seawater.\n\nThe sensor transmits data every hour."},
+  {"id":"library_date", "query":"When did the library reopen?", "context":"The library closed in March 2031.\n\nThe library reopened on October 12, 2032.\n\nThe library offers reading rooms."},
+  {"id":"logistics_recipient", "query":"For whom does the depot reserve insulated containers?", "context":"The depot reserves insulated containers for medical teams and laboratories.\n\nThe depot supplies cardboard boxes to retailers.\n\nThe depot opened in 2028."}
+]

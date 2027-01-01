@@ -218,3 +218,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# veXtor: local working material that is not part of the repository
+_analysis/
+Guiones/
+docs/videos/

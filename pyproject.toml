@@ -1,0 +1,115 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vextor"
+version = "11.0.0"
+description = "Neuro-symbolic semantic guidance and contextual conditioning for autoregressive language models (The Glass Box AI Project)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Rogelio Pomares Lara" },
+    { name = "veXtor contributors" },
+]
+keywords = ["neuro-symbolic", "llm", "decoding", "knowledge-graph", "rag", "hallucination"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# Core runtime dependencies only (SPEC NFR-API-2). The spaCy language model
+# en_core_web_md (>=3.8) is a documented prerequisite installed separately;
+# see README.md.
+dependencies = [
+    "numpy>=1.26",
+    "spacy>=3.8,<4",
+]
+
+[project.optional-dependencies]
+huggingface = [
+    "torch>=2.2",
+    "transformers>=4.40",
+]
+dev = [
+    "build>=1.2",
+    "mypy>=1.10",
+    "networkx>=3.2",
+    "pytest>=8",
+    "pytest-cov>=5",
+    "ruff>=0.6",
+    "scikit-learn>=1.5",
+    "twine>=5",
+    "types-networkx>=3.2",
+]
+
+[project.scripts]
+vextor-nexis = "vextor_nexis.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/glassboxai/veXtor"
+Documentation = "https://github.com/glassboxai/veXtor#readme"
+Source = "https://github.com/glassboxai/veXtor"
+Issues = "https://github.com/glassboxai/veXtor/issues"
+Changelog = "https://github.com/glassboxai/veXtor/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+vextor = ["py.typed", "demo_data/*.md", "demo_data/*.json"]
+vextor_nexis = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit", "tests/characterization", "tests/integration"]
+pythonpath = ["tests", "tests/characterization"]
+addopts = "-ra"
+markers = [
+    "slow: model-dependent or heavyweight tests (deselect with '-m \"not slow\"')",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests"]
+extend-exclude = [
+    # Verbatim prototype notebook cells; intentionally unmodified evidence.
+    "tests/e2e/prototype_cells",
+]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # isort
+    "UP",       # pyupgrade
+    "B",        # bugbear
+    "SIM",      # simplify
+    "RUF",      # ruff-specific
+]
+ignore = [
+    # Prototype reference transcription keeps original Spanish identifiers/format.
+    "E501",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/characterization/prototype_reference.py" = ["UP", "SIM", "B", "I", "RUF"]
+"examples/**" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+packages = ["vextor", "vextor_nexis"]
+
+[[tool.mypy.overrides]]
+module = ["spacy.*", "spacy", "transformers.*", "torch.*", "sklearn.*", "networkx.*"]
+ignore_missing_imports = true

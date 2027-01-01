@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Lint, types, tests, build (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ["3.10", "3.12", "3.13"]
+        include:
+          - os: windows-latest
+            python-version: "3.12"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package with dev dependencies
+        run: pip install -e ".[dev]"
+
+      - name: Install spaCy language model (pinned, ADR-0004)
+        run: pip install "en_core_web_md @ https://github.com/explosion/spacy-models/releases/download/en_core_web_md-3.8.0/en_core_web_md-3.8.0-py3-none-any.whl"
+
+      - name: Ruff
+        run: ruff check src tests
+
+      - name: mypy (strict)
+        run: mypy
+
+      - name: Tests (unit + characterization + integration)
+        run: pytest -m "not slow"
+
+      - name: Run the no-download example
+        run: python examples/basic_usage.py
+
+      - name: Build package
+        run: python -m build
+
+      - name: Verify wheel installs cleanly
+        run: |
+          python -m venv verify-venv
+          if [ -d verify-venv/Scripts ]; then bin=verify-venv/Scripts; else bin=verify-venv/bin; fi
+          "$bin/python" -m pip install dist/*.whl
+          "$bin/python" -c "import vextor; print(vextor.__version__)"
+
+  e2e:
+    name: E2E GPT-2 equivalence (slow)
+    runs-on: ubuntu-latest
+    # Not required for every PR; runs on main and manual dispatch.
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install package with E2E dependencies (pinned reference env)
+        run: |
+          pip install -e ".[dev]"
+          pip install "torch==2.9.0" "transformers==4.57.3"
+          pip install "en_core_web_md @ https://github.com/explosion/spacy-models/releases/download/en_core_web_md-3.8.0/en_core_web_md-3.8.0-py3-none-any.whl"
+
+      - name: E2E tests (real GPT-2, production vs verbatim prototype)
+        run: pytest tests/e2e -m slow

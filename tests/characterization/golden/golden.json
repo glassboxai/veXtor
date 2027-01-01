@@ -1,0 +1,506 @@
+{
+  "extraction": {
+    "attribute_plural": {
+      "embedding": {
+        "norm": 0.0,
+        "sha256": "a0ee989ed2a0a2e3626520afa4032e06144865c8c8f6357293c9f4cd2069eaf2"
+      },
+      "formatted": "[Grafo Vac\u00edo]",
+      "nodes": [],
+      "triplets": []
+    },
+    "attribute_root_copula": {
+      "embedding": {
+        "norm": 0.0,
+        "sha256": "a0ee989ed2a0a2e3626520afa4032e06144865c8c8f6357293c9f4cd2069eaf2"
+      },
+      "formatted": "[Grafo Vac\u00edo]",
+      "nodes": [],
+      "triplets": []
+    },
+    "aux_only": {
+      "embedding": {
+        "norm": 0.0,
+        "sha256": "a0ee989ed2a0a2e3626520afa4032e06144865c8c8f6357293c9f4cd2069eaf2"
+      },
+      "formatted": "[Grafo Vac\u00edo]",
+      "nodes": [],
+      "triplets": []
+    },
+    "context_demo": {
+      "embedding": {
+        "norm": 3.946394205093,
+        "sha256": "1a4e0d743da8852b1de3d99ed7131f2498e92d70982a251a36f2a2760fda5475"
+      },
+      "formatted": "(who)-[invent]->(Engine)",
+      "nodes": [
+        "who",
+        "Engine"
+      ],
+      "triplets": [
+        {
+          "label": "invent",
+          "source": "who",
+          "target": "Engine"
+        }
+      ]
+    },
+    "contraction": {
+      "embedding": {
+        "norm": 4.368525505066,
+        "sha256": "2e235f6ee419c2e6992cd8a837ec8f6d24a966e5b85cde2b06106297bc987210"
+      },
+      "formatted": "(engineer)-[know]->(answer)",
+      "nodes": [
+        "engineer",
+        "answer"
+      ],
+      "triplets": [
+        {
+          "label": "know",
+          "source": "engineer",
+          "target": "answer"
+        }
+      ]
+    },
+    "empty_string": {
+      "embedding": {
+        "norm": 0.0,
+        "sha256": "a0ee989ed2a0a2e3626520afa4032e06144865c8c8f6357293c9f4cd2069eaf2"
+      },
+      "formatted": "[Grafo Vac\u00edo]",
+      "nodes": [],
+      "triplets": []
+    },
+    "hyphenated_entity": {
+      "embedding": {
+        "norm": 4.335753917694,
+        "sha256": "57fccebbd82d3291811e9874b7572af0add4872e4ba0618197b6b66f4b6db210"
+      },
+      "formatted": "(engineer)-[invent]->(Engine)",
+      "nodes": [
+        "engineer",
+        "Engine"
+      ],
+      "triplets": [
+        {
+          "label": "invent",
+          "source": "engineer",
+          "target": "Engine"
+        }
+      ]
+    },
+    "no_verb": {
+      "embedding": {
+        "norm": 0.0,
+        "sha256": "a0ee989ed2a0a2e3626520afa4032e06144865c8c8f6357293c9f4cd2069eaf2"
+      },
+      "formatted": "[Grafo Vac\u00edo]",
+      "nodes": [],
+      "triplets": []
+    },
+    "passive_agent": {
+      "embedding": {
+        "norm": 3.89521074295,
+        "sha256": "77b5319b0d64cf7b1ee0939c458a9b0829e065661a7a7f8858dcbceaf8db04ce"
+      },
+      "formatted": "(Einstein)-[develop]->(theory)",
+      "nodes": [
+        "Einstein",
+        "theory"
+      ],
+      "triplets": [
+        {
+          "label": "develop",
+          "source": "Einstein",
+          "target": "theory"
+        }
+      ]
+    },
+    "passive_long": {
+      "embedding": {
+        "norm": 4.335753917694,
+        "sha256": "57fccebbd82d3291811e9874b7572af0add4872e4ba0618197b6b66f4b6db210"
+      },
+      "formatted": "(engineer)-[invent]->(Engine)",
+      "nodes": [
+        "engineer",
+        "Engine"
+      ],
+      "triplets": [
+        {
+          "label": "invent",
+          "source": "engineer",
+          "target": "Engine"
+        }
+      ]
+    },
+    "question_what": {
+      "embedding": {
+        "norm": 4.679250240326,
+        "sha256": "bfd02d8202073a672c0065ad48aa7a0cd233134d828e551c066a66dabe678ce3"
+      },
+      "formatted": "(what)-[solve]->(crisis)",
+      "nodes": [
+        "what",
+        "crisis"
+      ],
+      "triplets": [
+        {
+          "label": "solve",
+          "source": "what",
+          "target": "crisis"
+        }
+      ]
+    },
+    "question_when": {
+      "embedding": {
+        "norm": 4.335753917694,
+        "sha256": "57fccebbd82d3291811e9874b7572af0add4872e4ba0618197b6b66f4b6db210"
+      },
+      "formatted": "(engineer)-[invent]->(engine)",
+      "nodes": [
+        "engineer",
+        "engine"
+      ],
+      "triplets": [
+        {
+          "label": "invent",
+          "source": "engineer",
+          "target": "engine"
+        }
+      ]
+    },
+    "question_where": {
+      "embedding": {
+        "norm": 4.106544971466,
+        "sha256": "91d1e77025b4727118489491e43245e053de4e939312701e878fc6b1a9e65612"
+      },
+      "formatted": "(Voss)-[build]->(engine)",
+      "nodes": [
+        "Voss",
+        "engine"
+      ],
+      "triplets": [
+        {
+          "label": "build",
+          "source": "Voss",
+          "target": "engine"
+        }
+      ]
+    },
+    "question_who": {
+      "embedding": {
+        "norm": 3.946394205093,
+        "sha256": "1a4e0d743da8852b1de3d99ed7131f2498e92d70982a251a36f2a2760fda5475"
+      },
+      "formatted": "(who)-[invent]->(Engine)",
+      "nodes": [
+        "who",
+        "Engine"
+      ],
+      "triplets": [
+        {
+          "label": "invent",
+          "source": "who",
+          "target": "Engine"
+        }
+      ]
+    },
+    "question_whom": {
+      "embedding": {
+        "norm": 0.0,
+        "sha256": "a0ee989ed2a0a2e3626520afa4032e06144865c8c8f6357293c9f4cd2069eaf2"
+      },
+      "formatted": "[Grafo Vac\u00edo]",
+      "nodes": [],
+      "triplets": []
+    },
+    "repeated_triplet": {
+      "embedding": {
+        "norm": 5.471049785614,
+        "sha256": "92abc4d74ec51a592a320885841ee72ac620c32028f1796161b3f3ca4452093d"
+      },
+      "formatted": "(cat)-[eat]->(fish)",
+      "nodes": [
+        "cat",
+        "fish"
+      ],
+      "triplets": [
+        {
+          "label": "eat",
+          "source": "cat",
+          "target": "fish"
+        }
+      ]
+    },
+    "same_pair_different_verb": {
+      "embedding": {
+        "norm": 5.414930820465,
+        "sha256": "797b1e684cba9978043dbe04b6e3f0ed5000b13c512daebc86c01978793d2710"
+      },
+      "formatted": "(cat)-[catch]->(fish)",
+      "nodes": [
+        "cat",
+        "fish"
+      ],
+      "triplets": [
+        {
+          "label": "catch",
+          "source": "cat",
+          "target": "fish"
+        }
+      ]
+    },
+    "subject_no_object": {
+      "embedding": {
+        "norm": 0.0,
+        "sha256": "a0ee989ed2a0a2e3626520afa4032e06144865c8c8f6357293c9f4cd2069eaf2"
+      },
+      "formatted": "[Grafo Vac\u00edo]",
+      "nodes": [],
+      "triplets": []
+    },
+    "svo_multi_sentence": {
+      "embedding": {
+        "norm": 5.028936862946,
+        "sha256": "4db07c13b7016cfadf577bc45e0e6f59414fd0855c37549c20c66270b1231d7d"
+      },
+      "formatted": "(cat)-[eat]->(fish); (dog)-[chase]->(cat)",
+      "nodes": [
+        "cat",
+        "fish",
+        "dog"
+      ],
+      "triplets": [
+        {
+          "label": "eat",
+          "source": "cat",
+          "target": "fish"
+        },
+        {
+          "label": "chase",
+          "source": "dog",
+          "target": "cat"
+        }
+      ]
+    },
+    "svo_simple": {
+      "embedding": {
+        "norm": 3.89521074295,
+        "sha256": "77b5319b0d64cf7b1ee0939c458a9b0829e065661a7a7f8858dcbceaf8db04ce"
+      },
+      "formatted": "(Einstein)-[develop]->(theory)",
+      "nodes": [
+        "Einstein",
+        "theory"
+      ],
+      "triplets": [
+        {
+          "label": "develop",
+          "source": "Einstein",
+          "target": "theory"
+        }
+      ]
+    },
+    "transitive_phrasal": {
+      "embedding": {
+        "norm": 0.0,
+        "sha256": "a0ee989ed2a0a2e3626520afa4032e06144865c8c8f6357293c9f4cd2069eaf2"
+      },
+      "formatted": "[Grafo Vac\u00edo]",
+      "nodes": [],
+      "triplets": []
+    }
+  },
+  "intent": {
+    "statement_no_placeholder": {
+      "initial": {
+        "nodes": [
+          "Voss",
+          "engine"
+        ],
+        "triplets": [
+          {
+            "label": "invent",
+            "source": "Voss",
+            "target": "engine"
+          }
+        ]
+      },
+      "target": {
+        "formatted": "(Voss)-[invent]->(engine)",
+        "nodes": [
+          "Voss",
+          "engine"
+        ],
+        "triplets": [
+          {
+            "label": "invent",
+            "source": "Voss",
+            "target": "engine"
+          }
+        ]
+      },
+      "target_embedding": {
+        "norm": 3.921324491501,
+        "sha256": "4204183d61a41c3828dfec2e0c5dede2c12f80d6ad4a5724a26b6898526c121f"
+      }
+    },
+    "what_solved": {
+      "initial": {
+        "nodes": [
+          "what",
+          "crisis"
+        ],
+        "triplets": [
+          {
+            "label": "solve",
+            "source": "what",
+            "target": "crisis"
+          }
+        ]
+      },
+      "target": {
+        "formatted": "(concept)-[solve]->(crisis)",
+        "nodes": [
+          "concept",
+          "crisis"
+        ],
+        "triplets": [
+          {
+            "label": "solve",
+            "source": "concept",
+            "target": "crisis"
+          }
+        ]
+      },
+      "target_embedding": {
+        "norm": 4.795038223267,
+        "sha256": "a25e27abd0cc5d6064ff3feec63ddf2ceb4cd8a371406d0732a86de689a940dc"
+      }
+    },
+    "when_invented": {
+      "initial": {
+        "nodes": [
+          "engineer",
+          "engine"
+        ],
+        "triplets": [
+          {
+            "label": "invent",
+            "source": "engineer",
+            "target": "engine"
+          }
+        ]
+      },
+      "target": {
+        "formatted": "(engineer)-[invent]->(engine)",
+        "nodes": [
+          "engineer",
+          "engine"
+        ],
+        "triplets": [
+          {
+            "label": "invent",
+            "source": "engineer",
+            "target": "engine"
+          }
+        ]
+      },
+      "target_embedding": {
+        "norm": 4.335753917694,
+        "sha256": "57fccebbd82d3291811e9874b7572af0add4872e4ba0618197b6b66f4b6db210"
+      }
+    },
+    "where_built": {
+      "initial": {
+        "nodes": [
+          "Voss",
+          "engine"
+        ],
+        "triplets": [
+          {
+            "label": "build",
+            "source": "Voss",
+            "target": "engine"
+          }
+        ]
+      },
+      "target": {
+        "formatted": "(Voss)-[build]->(engine)",
+        "nodes": [
+          "Voss",
+          "engine"
+        ],
+        "triplets": [
+          {
+            "label": "build",
+            "source": "Voss",
+            "target": "engine"
+          }
+        ]
+      },
+      "target_embedding": {
+        "norm": 4.106544971466,
+        "sha256": "91d1e77025b4727118489491e43245e053de4e939312701e878fc6b1a9e65612"
+      }
+    },
+    "who_invented": {
+      "initial": {
+        "nodes": [
+          "who",
+          "Engine"
+        ],
+        "triplets": [
+          {
+            "label": "invent",
+            "source": "who",
+            "target": "Engine"
+          }
+        ]
+      },
+      "target": {
+        "formatted": "(person)-[invent]->(Engine)",
+        "nodes": [
+          "person",
+          "Engine"
+        ],
+        "triplets": [
+          {
+            "label": "invent",
+            "source": "person",
+            "target": "Engine"
+          }
+        ]
+      },
+      "target_embedding": {
+        "norm": 4.105325222015,
+        "sha256": "70b6a83bef0e338c4ac2a06adddca59445a8bfa871135e5fef6d5d4b87e2b7ad"
+      }
+    },
+    "whom_thanked": {
+      "initial": {
+        "nodes": [],
+        "triplets": []
+      },
+      "target": {
+        "formatted": "[Grafo Vac\u00edo]",
+        "nodes": [],
+        "triplets": []
+      },
+      "target_embedding": {
+        "norm": 0.0,
+        "sha256": "a0ee989ed2a0a2e3626520afa4032e06144865c8c8f6357293c9f4cd2069eaf2"
+      }
+    }
+  },
+  "similarity": {
+    "empty_vs_empty": 0.0,
+    "empty_vs_nonempty": 0.0,
+    "identical_graphs": 1.000000119209,
+    "related_graphs": 1.000000119209,
+    "unrelated_graphs": 0.196580424905
+  },
+  "version": 1
+}

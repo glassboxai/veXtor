@@ -1,0 +1,574 @@
+{
+  "extraction": {
+    "attribute_plural": {
+      "embedding": {
+        "norm": 4.397037029266,
+        "sha256": "48a5b9f6de8e0106fd553781552033ee0a80bd8ac493b269cb7930c9953bbe41"
+      },
+      "formatted": "(engineer)-[be]->(scientist)",
+      "nodes": [
+        "engineer",
+        "scientist"
+      ],
+      "triplets": [
+        {
+          "label": "be",
+          "source": "engineer",
+          "target": "scientist"
+        }
+      ]
+    },
+    "attribute_root_copula": {
+      "embedding": {
+        "norm": 4.03533411026,
+        "sha256": "e5cf890c364da23e119e7e2de6c961571465efaacbd7658ee36fa96396ed2c6c"
+      },
+      "formatted": "(Einstein)-[be]->(physicist)",
+      "nodes": [
+        "Einstein",
+        "physicist"
+      ],
+      "triplets": [
+        {
+          "label": "be",
+          "source": "Einstein",
+          "target": "physicist"
+        }
+      ]
+    },
+    "aux_only": {
+      "embedding": {
+        "norm": 0.0,
+        "sha256": "a0ee989ed2a0a2e3626520afa4032e06144865c8c8f6357293c9f4cd2069eaf2"
+      },
+      "formatted": "[Grafo Vac\u00edo]",
+      "nodes": [],
+      "triplets": []
+    },
+    "context_demo": {
+      "embedding": {
+        "norm": 3.229249954224,
+        "sha256": "348fe7020abd5cb78a547e420fbcfb1879491f595e123727ce548e930fbcd49e"
+      },
+      "formatted": "(it)-[be]->(engineer); (who)-[invent]->(Quantum-Flux Engine); (engine)-[allow]->(ship)",
+      "nodes": [
+        "it",
+        "engineer",
+        "who",
+        "Quantum-Flux Engine",
+        "engine",
+        "ship"
+      ],
+      "triplets": [
+        {
+          "label": "be",
+          "source": "it",
+          "target": "engineer"
+        },
+        {
+          "label": "invent",
+          "source": "who",
+          "target": "Quantum-Flux Engine"
+        },
+        {
+          "label": "allow",
+          "source": "engine",
+          "target": "ship"
+        }
+      ]
+    },
+    "contraction": {
+      "embedding": {
+        "norm": 3.303464651108,
+        "sha256": "15f658fc8f58feeb3653edb9be9a6bfe526a36a5f1e9b31cb0cd706106c47a61"
+      },
+      "formatted": "(engineer)-[not:know]->(answer)",
+      "nodes": [
+        "engineer",
+        "answer"
+      ],
+      "triplets": [
+        {
+          "label": "not:know",
+          "source": "engineer",
+          "target": "answer"
+        }
+      ]
+    },
+    "empty_string": {
+      "embedding": {
+        "norm": 0.0,
+        "sha256": "a0ee989ed2a0a2e3626520afa4032e06144865c8c8f6357293c9f4cd2069eaf2"
+      },
+      "formatted": "[Grafo Vac\u00edo]",
+      "nodes": [],
+      "triplets": []
+    },
+    "hyphenated_entity": {
+      "embedding": {
+        "norm": 3.500619649887,
+        "sha256": "4079ffc0ec5b6092615e98fbba844ed912a937c846b4b263f0047f54900a3751"
+      },
+      "formatted": "(engineer)-[invent]->(Quantum-Flux Engine)",
+      "nodes": [
+        "engineer",
+        "Quantum-Flux Engine"
+      ],
+      "triplets": [
+        {
+          "label": "invent",
+          "source": "engineer",
+          "target": "Quantum-Flux Engine"
+        }
+      ]
+    },
+    "no_verb": {
+      "embedding": {
+        "norm": 0.0,
+        "sha256": "a0ee989ed2a0a2e3626520afa4032e06144865c8c8f6357293c9f4cd2069eaf2"
+      },
+      "formatted": "[Grafo Vac\u00edo]",
+      "nodes": [],
+      "triplets": []
+    },
+    "passive_agent": {
+      "embedding": {
+        "norm": 3.89521074295,
+        "sha256": "77b5319b0d64cf7b1ee0939c458a9b0829e065661a7a7f8858dcbceaf8db04ce"
+      },
+      "formatted": "(Einstein)-[develop]->(theory)",
+      "nodes": [
+        "Einstein",
+        "theory"
+      ],
+      "triplets": [
+        {
+          "label": "develop",
+          "source": "Einstein",
+          "target": "theory"
+        }
+      ]
+    },
+    "passive_long": {
+      "embedding": {
+        "norm": 3.500619649887,
+        "sha256": "4079ffc0ec5b6092615e98fbba844ed912a937c846b4b263f0047f54900a3751"
+      },
+      "formatted": "(engineer)-[invent]->(Quantum-Flux Engine)",
+      "nodes": [
+        "engineer",
+        "Quantum-Flux Engine"
+      ],
+      "triplets": [
+        {
+          "label": "invent",
+          "source": "engineer",
+          "target": "Quantum-Flux Engine"
+        }
+      ]
+    },
+    "question_what": {
+      "embedding": {
+        "norm": 4.38813829422,
+        "sha256": "830a36dde465bb7c253bc655b1eacbb7c743678ba488015073264d549521f2c2"
+      },
+      "formatted": "(what)-[solve]->(energy crisis)",
+      "nodes": [
+        "what",
+        "energy crisis"
+      ],
+      "triplets": [
+        {
+          "label": "solve",
+          "source": "what",
+          "target": "energy crisis"
+        }
+      ]
+    },
+    "question_when": {
+      "embedding": {
+        "norm": 4.335753917694,
+        "sha256": "57fccebbd82d3291811e9874b7572af0add4872e4ba0618197b6b66f4b6db210"
+      },
+      "formatted": "(engineer)-[invent]->(engine)",
+      "nodes": [
+        "engineer",
+        "engine"
+      ],
+      "triplets": [
+        {
+          "label": "invent",
+          "source": "engineer",
+          "target": "engine"
+        }
+      ]
+    },
+    "question_where": {
+      "embedding": {
+        "norm": 3.590747594833,
+        "sha256": "fc7163ec8391bdb04af881d1be17a60578b40625864ffcc24e16fabdd5d44e16"
+      },
+      "formatted": "(Kaelen Voss)-[build]->(engine)",
+      "nodes": [
+        "Kaelen Voss",
+        "engine"
+      ],
+      "triplets": [
+        {
+          "label": "build",
+          "source": "Kaelen Voss",
+          "target": "engine"
+        }
+      ]
+    },
+    "question_who": {
+      "embedding": {
+        "norm": 3.266692399979,
+        "sha256": "68aa5610b8795c6fb9324690609628251e442c8087b36e70816bd66a5c356fdf"
+      },
+      "formatted": "(who)-[invent]->(Quantum-Flux Engine)",
+      "nodes": [
+        "who",
+        "Quantum-Flux Engine"
+      ],
+      "triplets": [
+        {
+          "label": "invent",
+          "source": "who",
+          "target": "Quantum-Flux Engine"
+        }
+      ]
+    },
+    "question_whom": {
+      "embedding": {
+        "norm": 4.231227874756,
+        "sha256": "a914bf6b250b2c5e23591d555f87e219e6826d41abae3ee226c87168fb73375c"
+      },
+      "formatted": "(engineer)-[thank]->(whom)",
+      "nodes": [
+        "engineer",
+        "whom"
+      ],
+      "triplets": [
+        {
+          "label": "thank",
+          "source": "engineer",
+          "target": "whom"
+        }
+      ]
+    },
+    "repeated_triplet": {
+      "embedding": {
+        "norm": 5.471049785614,
+        "sha256": "92abc4d74ec51a592a320885841ee72ac620c32028f1796161b3f3ca4452093d"
+      },
+      "formatted": "(cat)-[eat]->(fish)",
+      "nodes": [
+        "cat",
+        "fish"
+      ],
+      "triplets": [
+        {
+          "label": "eat",
+          "source": "cat",
+          "target": "fish"
+        }
+      ]
+    },
+    "same_pair_different_verb": {
+      "embedding": {
+        "norm": 5.414930820465,
+        "sha256": "797b1e684cba9978043dbe04b6e3f0ed5000b13c512daebc86c01978793d2710"
+      },
+      "formatted": "(cat)-[catch]->(fish)",
+      "nodes": [
+        "cat",
+        "fish"
+      ],
+      "triplets": [
+        {
+          "label": "catch",
+          "source": "cat",
+          "target": "fish"
+        }
+      ]
+    },
+    "subject_no_object": {
+      "embedding": {
+        "norm": 0.0,
+        "sha256": "a0ee989ed2a0a2e3626520afa4032e06144865c8c8f6357293c9f4cd2069eaf2"
+      },
+      "formatted": "[Grafo Vac\u00edo]",
+      "nodes": [],
+      "triplets": []
+    },
+    "svo_multi_sentence": {
+      "embedding": {
+        "norm": 5.028936862946,
+        "sha256": "4db07c13b7016cfadf577bc45e0e6f59414fd0855c37549c20c66270b1231d7d"
+      },
+      "formatted": "(cat)-[eat]->(fish); (dog)-[chase]->(cat)",
+      "nodes": [
+        "cat",
+        "fish",
+        "dog"
+      ],
+      "triplets": [
+        {
+          "label": "eat",
+          "source": "cat",
+          "target": "fish"
+        },
+        {
+          "label": "chase",
+          "source": "dog",
+          "target": "cat"
+        }
+      ]
+    },
+    "svo_simple": {
+      "embedding": {
+        "norm": 3.89521074295,
+        "sha256": "77b5319b0d64cf7b1ee0939c458a9b0829e065661a7a7f8858dcbceaf8db04ce"
+      },
+      "formatted": "(Einstein)-[develop]->(theory)",
+      "nodes": [
+        "Einstein",
+        "theory"
+      ],
+      "triplets": [
+        {
+          "label": "develop",
+          "source": "Einstein",
+          "target": "theory"
+        }
+      ]
+    },
+    "transitive_phrasal": {
+      "embedding": {
+        "norm": 3.402476549149,
+        "sha256": "5262e233f66b9c2fdf89b5af45817cd180504d01fe6adc9166e5b86e46b14497"
+      },
+      "formatted": "(Kaelen Voss)-[allow]->(ship)",
+      "nodes": [
+        "Kaelen Voss",
+        "ship"
+      ],
+      "triplets": [
+        {
+          "label": "allow",
+          "source": "Kaelen Voss",
+          "target": "ship"
+        }
+      ]
+    }
+  },
+  "intent": {
+    "statement_no_placeholder": {
+      "initial": {
+        "nodes": [
+          "Kaelen Voss",
+          "engine"
+        ],
+        "triplets": [
+          {
+            "label": "invent",
+            "source": "Kaelen Voss",
+            "target": "engine"
+          }
+        ]
+      },
+      "target": {
+        "formatted": "(Kaelen Voss)-[invent]->(engine)",
+        "nodes": [
+          "Kaelen Voss",
+          "engine"
+        ],
+        "triplets": [
+          {
+            "label": "invent",
+            "source": "Kaelen Voss",
+            "target": "engine"
+          }
+        ]
+      },
+      "target_embedding": {
+        "norm": 3.358325004578,
+        "sha256": "42f4bf66afb5cc1b8aeb31695029e70167579b32013a70c291dfe7beda5e0b9d"
+      }
+    },
+    "what_solved": {
+      "initial": {
+        "nodes": [
+          "what",
+          "energy crisis"
+        ],
+        "triplets": [
+          {
+            "label": "solve",
+            "source": "what",
+            "target": "energy crisis"
+          }
+        ]
+      },
+      "target": {
+        "formatted": "(concept)-[solve]->(energy crisis)",
+        "nodes": [
+          "concept",
+          "energy crisis"
+        ],
+        "triplets": [
+          {
+            "label": "solve",
+            "source": "concept",
+            "target": "energy crisis"
+          }
+        ]
+      },
+      "target_embedding": {
+        "norm": 4.672765254974,
+        "sha256": "dab387985a3ce586c49a3ec6df069eafa873e9569028bac60872890e9bbb3062"
+      }
+    },
+    "when_invented": {
+      "initial": {
+        "nodes": [
+          "engineer",
+          "engine"
+        ],
+        "triplets": [
+          {
+            "label": "invent",
+            "source": "engineer",
+            "target": "engine"
+          }
+        ]
+      },
+      "target": {
+        "formatted": "(engineer)-[invent]->(engine)",
+        "nodes": [
+          "engineer",
+          "engine"
+        ],
+        "triplets": [
+          {
+            "label": "invent",
+            "source": "engineer",
+            "target": "engine"
+          }
+        ]
+      },
+      "target_embedding": {
+        "norm": 4.335753917694,
+        "sha256": "57fccebbd82d3291811e9874b7572af0add4872e4ba0618197b6b66f4b6db210"
+      }
+    },
+    "where_built": {
+      "initial": {
+        "nodes": [
+          "Kaelen Voss",
+          "engine"
+        ],
+        "triplets": [
+          {
+            "label": "build",
+            "source": "Kaelen Voss",
+            "target": "engine"
+          }
+        ]
+      },
+      "target": {
+        "formatted": "(Kaelen Voss)-[build]->(engine)",
+        "nodes": [
+          "Kaelen Voss",
+          "engine"
+        ],
+        "triplets": [
+          {
+            "label": "build",
+            "source": "Kaelen Voss",
+            "target": "engine"
+          }
+        ]
+      },
+      "target_embedding": {
+        "norm": 3.590747594833,
+        "sha256": "fc7163ec8391bdb04af881d1be17a60578b40625864ffcc24e16fabdd5d44e16"
+      }
+    },
+    "who_invented": {
+      "initial": {
+        "nodes": [
+          "who",
+          "Quantum-Flux Engine"
+        ],
+        "triplets": [
+          {
+            "label": "invent",
+            "source": "who",
+            "target": "Quantum-Flux Engine"
+          }
+        ]
+      },
+      "target": {
+        "formatted": "(person)-[invent]->(Quantum-Flux Engine)",
+        "nodes": [
+          "person",
+          "Quantum-Flux Engine"
+        ],
+        "triplets": [
+          {
+            "label": "invent",
+            "source": "person",
+            "target": "Quantum-Flux Engine"
+          }
+        ]
+      },
+      "target_embedding": {
+        "norm": 3.413728713989,
+        "sha256": "a06db34610db64507b1107b6429bdd4aca8490ec49a38e14b1fc47ea82de0e00"
+      }
+    },
+    "whom_thanked": {
+      "initial": {
+        "nodes": [
+          "engineer",
+          "whom"
+        ],
+        "triplets": [
+          {
+            "label": "thank",
+            "source": "engineer",
+            "target": "whom"
+          }
+        ]
+      },
+      "target": {
+        "formatted": "(engineer)-[thank]->(person)",
+        "nodes": [
+          "engineer",
+          "person"
+        ],
+        "triplets": [
+          {
+            "label": "thank",
+            "source": "engineer",
+            "target": "person"
+          }
+        ]
+      },
+      "target_embedding": {
+        "norm": 4.651514053345,
+        "sha256": "bee92156ff93fe288eb0d1fb34971b4601ca5d33d6df33f2ee1f3fc52ef60c05"
+      }
+    }
+  },
+  "similarity": {
+    "empty_vs_empty": 0.0,
+    "empty_vs_nonempty": 0.0,
+    "identical_graphs": 1.0,
+    "related_graphs": 1.0,
+    "unrelated_graphs": 0.196580404697
+  },
+  "version": 2
+}

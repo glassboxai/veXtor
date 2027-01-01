@@ -1,0 +1,117 @@
+{
+  "embedding": {
+    "attribute_plural": {
+      "dimensions": 1024,
+      "norm": 2.828427124746,
+      "sha256": "61ee1c541f3f75200b0f460b40fd2d3608cf1e93c8dab34333011031ba058c23"
+    },
+    "attribute_root_copula": {
+      "dimensions": 1024,
+      "norm": 2.828427124746,
+      "sha256": "d37c57251e2958a5c5f00d41757d40d7366029925ead78bb739962b4af24113d"
+    },
+    "aux_only": {
+      "dimensions": 1024,
+      "norm": 0.0,
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+    },
+    "context_demo": {
+      "dimensions": 1024,
+      "norm": 5.099019513593,
+      "sha256": "4a7c66ebd85fb4bd182eed5ea810070c0a326e608c1e68300490c3d022408692"
+    },
+    "contraction": {
+      "dimensions": 1024,
+      "norm": 2.828427124746,
+      "sha256": "2c3656218749ef711da24b56644f69aa23972e93a4f71d077f6a3d8c3e578e43"
+    },
+    "empty_string": {
+      "dimensions": 1024,
+      "norm": 0.0,
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+    },
+    "hyphenated_entity": {
+      "dimensions": 1024,
+      "norm": 2.828427124746,
+      "sha256": "a09c88af273803cb4e62567ad743d22e85989a78da5d197c89e598e17ec98c53"
+    },
+    "no_verb": {
+      "dimensions": 1024,
+      "norm": 0.0,
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+    },
+    "passive_agent": {
+      "dimensions": 1024,
+      "norm": 2.828427124746,
+      "sha256": "19b45535b9416614ac15cecf9a4c8aa13c4b382e85fd7e6b48c04b44b1122bf4"
+    },
+    "passive_long": {
+      "dimensions": 1024,
+      "norm": 2.828427124746,
+      "sha256": "a09c88af273803cb4e62567ad743d22e85989a78da5d197c89e598e17ec98c53"
+    },
+    "question_what": {
+      "dimensions": 1024,
+      "norm": 2.828427124746,
+      "sha256": "5ce67860fe785192bc875b57472bf92aa778cda49d492a4651fe1390d8f98754"
+    },
+    "question_when": {
+      "dimensions": 1024,
+      "norm": 2.828427124746,
+      "sha256": "c775a2f441a1e81d55f132dcd3bdb9608e028a289caa49898e618250303e7ca6"
+    },
+    "question_where": {
+      "dimensions": 1024,
+      "norm": 2.828427124746,
+      "sha256": "35f30909f48ada8ef58e75b3cad840fe80685f9b3fb828e59060ac5e72ae2f88"
+    },
+    "question_who": {
+      "dimensions": 1024,
+      "norm": 2.828427124746,
+      "sha256": "180d00d785eaebdbcf50eb5ef4dc37c02c7b9ad102ceb46e63b8da2b0a83c37e"
+    },
+    "question_whom": {
+      "dimensions": 1024,
+      "norm": 2.828427124746,
+      "sha256": "59ab9e9636829cc5b3f7f3b00793fb9abdf6544820a1423a40482d3e8581bdda"
+    },
+    "repeated_triplet": {
+      "dimensions": 1024,
+      "norm": 2.828427124746,
+      "sha256": "c9e8ad379bf4f0b5a930b5efc4550811853030a1da36d2f135ad5b2a3f31b76a"
+    },
+    "same_pair_different_verb": {
+      "dimensions": 1024,
+      "norm": 2.828427124746,
+      "sha256": "927aa3eb1c94292cc368724e7d94d1397e421232f88ff6b3f08c531600dc19f8"
+    },
+    "subject_no_object": {
+      "dimensions": 1024,
+      "norm": 0.0,
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+    },
+    "svo_multi_sentence": {
+      "dimensions": 1024,
+      "norm": 3.605551275464,
+      "sha256": "b85e2488710a5927f352f9e3d882ddbb948fa9af9eaaa0b747b0b12983027691"
+    },
+    "svo_simple": {
+      "dimensions": 1024,
+      "norm": 2.828427124746,
+      "sha256": "19b45535b9416614ac15cecf9a4c8aa13c4b382e85fd7e6b48c04b44b1122bf4"
+    },
+    "transitive_phrasal": {
+      "dimensions": 1024,
+      "norm": 2.828427124746,
+      "sha256": "fc5d1f915929302072f07a040747fb8b28388decca40b0578d7761f3457dd6a9"
+    }
+  },
+  "similarity": {
+    "empty_vs_empty": 0.0,
+    "empty_vs_nonempty": 0.0,
+    "identical_graphs": 1.0,
+    "related_graphs": 1.0,
+    "unrelated_graphs": 0.0
+  },
+  "version": 3
+}
