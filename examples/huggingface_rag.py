@@ -8,7 +8,8 @@ through the production public API. Requires the optional extra:
 
 Note (DISC-015): with small models the exact output is environment-sensitive;
 the recorded Colab run produced " Kaelen Voss." for veXtor while standard
-beam search rambled. The comparison, not the exact string, is the point.
+beam search rambled. That run had no context guidance; to compare with it, add
+``context_grounding=False``. The comparison, not the exact string, is the point.
 """
 
 from __future__ import annotations

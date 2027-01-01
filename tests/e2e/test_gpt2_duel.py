@@ -12,7 +12,12 @@ the dominant cause of the local degeneracy.
 Hard assertions, in the pinned environment (torch 2.9.0+cpu,
 transformers 4.57.3, GPT-2 default revision, seed 0):
 
-- production output equals the notebook-recorded ``" Kaelen Voss."``;
+- with ``context_grounding=False`` (the prototype had no context guidance),
+  production output equals the notebook-recorded ``" Kaelen Voss."``;
+- with the default context guidance, added in v6-v10, the answer names
+  Kaelen Voss. Its exact text is not pinned: the measured 11.0.0 output,
+  ``" The Quantum-Flux Engine was invented by Kaelen Voss in the year
+  3042."``, adds a year that the context gives for another event (DISC-015);
 - production output is deterministic across fresh decoder runs;
 - the verbatim prototype decoder (quirk intact) still finishes on the
   bare newline — the sanctioned DISC-005 divergence, demonstrated e2e.
@@ -45,7 +50,8 @@ This engine allowed ships to travel without fuel.
 QUERY = "Who invented the Quantum-Flux Engine?"
 
 #: The duel outcome recorded in `_bootstrap/prototype/veXtor.ipynb` cell 8,
-#: reproduced by production since 2.1.0 (DISC-005 corrected).
+#: reproduced by production without context guidance since 2.1.0 (DISC-005
+#: corrected).
 NOTEBOOK_RECORDED_VEXTOR_OUTPUT = " Kaelen Voss."
 
 #: The verbatim prototype's output in the pinned environment (QUIRK-002
@@ -62,12 +68,18 @@ def gpt2():
     return load_gpt2(device="cpu")
 
 
-def _run_production(gpt2) -> str:
+def _run_production(gpt2, *, context_grounding: bool = True) -> str:
     model, adapter = gpt2
     return VextorDecoder(model, adapter).generate(
         CONTEXT,
         QUERY,
-        DecoderConfig(beam_width=3, max_new_tokens=20, alpha_start=0.8, alpha_end=0.2),
+        DecoderConfig(
+            beam_width=3,
+            max_new_tokens=20,
+            alpha_start=0.8,
+            alpha_end=0.2,
+            context_grounding=context_grounding,
+        ),
     ).text
 
 
@@ -114,9 +126,16 @@ def _run_verbatim_prototype() -> str:
 
 @pytest.mark.slow
 def test_production_duel_reproduces_notebook_recording(gpt2) -> None:
-    """Since 2.1.0 (DISC-005 corrected): production reproduces the duel
-    outcome recorded in the original notebook."""
-    assert _run_production(gpt2) == NOTEBOOK_RECORDED_VEXTOR_OUTPUT
+    """Since 2.1.0 (DISC-005 corrected): production without context guidance
+    reproduces the duel outcome recorded in the original notebook."""
+    output = _run_production(gpt2, context_grounding=False)
+    assert output == NOTEBOOK_RECORDED_VEXTOR_OUTPUT
+
+
+@pytest.mark.slow
+def test_context_guided_duel_names_the_inventor(gpt2) -> None:
+    """Default context guidance: the answer names the inventor (DISC-015)."""
+    assert "Kaelen Voss" in _run_production(gpt2)
 
 
 @pytest.mark.slow

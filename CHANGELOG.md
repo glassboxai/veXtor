@@ -28,6 +28,10 @@ All notable changes to veXtor are documented here. The format follows
 - The test suite fixes the OpenBLAS kernel family so that the byte-exact
   goldens reproduce on any x86-64 CPU. No golden or assertion changed.
 
+- The GPT-2 duel test compares with the prototype using
+  `context_grounding=False`, as the prototype had no context guidance, and a
+  new test covers the default mode. Library behavior is unchanged (DISC-015).
+
 ### Fixed (documentation only)
 
 - Realigned SPEC, ARCHITECTURE, README, SECURITY, traceability and

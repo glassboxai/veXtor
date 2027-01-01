@@ -137,7 +137,7 @@ result = decoder.generate(
         "This engine allowed ships to travel without fuel."
     ),
     query="Who invented the Quantum-Flux Engine?",
-    config=DecoderConfig(beam_width=3, max_new_tokens=20),
+    config=DecoderConfig(beam_width=3, max_new_tokens=20, alpha_start=0.8),
 )
 print(result.text)
 ```
@@ -298,6 +298,7 @@ In the current implementation:
 
 - **English only.** Graph extraction uses an English spaCy model.
 - **The base model sets the ceiling.** veXtor ranks tokens that the model can propose, plus at most one context token per branch. It does not add knowledge.
+- **Facts can be mixed.** In the repository's GPT-2 test, the answer names the right inventor but adds a year that the context gives for another event. With `context_grounding=False` the answer is just the name.
 - **Extraction is partial.** Coordinated verbs, relative clauses and sentences that spaCy misreads can be missed. Negation is detected only when it is explicit ("not", "n't", "never").
 - **It is slower than normal decoding.** Each new token needs up to `beam_width` model passes and a semantic analysis of every candidate. There is no key-value cache in the Hugging Face adapter.
 - **Small models are fragile.** With GPT-2, tiny score differences can change the answer.

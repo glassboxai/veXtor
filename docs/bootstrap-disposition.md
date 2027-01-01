@@ -4,9 +4,9 @@
 public repository, excluded from the package.**
 
 **Status:** the prototype notebook is published. The source paper
-(`documentation/veXtorPaper2.pdf`) is not in the repository yet: it contains a
-contact email address and awaits the owner's confirmation. Until then,
-references to that path in other documents point to the unpublished file.
+(`documentation/veXtorPaper2.pdf`) is not in the repository: it contains a
+contact email address, and the owner decided not to include it for now.
+References to that path in other documents point to the unpublished file.
 
 ## What it contains
 
