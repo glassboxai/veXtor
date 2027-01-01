@@ -15,6 +15,10 @@ All notable changes to veXtor are documented here. The format follows
   `python -m vextor_nexis export`. Imports only the public `vextor` API; no
   core module, behavior or golden baseline changed (SPEC NFR-API-6).
 
+- Experimental `DecoderConfig` switches `rescore_finished_beams` and
+  `persistent_novelty`, off by default, with a real GPT-2 ablation script and
+  report (ADR-0017). Default behavior is unchanged.
+
 - Repository publication material: new README, `CITATION.cff`, issue and pull
   request templates, a Windows CI job.
 

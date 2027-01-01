@@ -369,7 +369,9 @@ tokenizer:
   whitespace-only, empty start.
 - **FR-DEC-6 (Finished beams).** A beam ending in a terminal sequence per
   FR-DEC-5 is carried into the candidate pool unchanged (no expansion, score
-  frozen).
+  frozen). Experimental, off by default (ADR-0017): with
+  `rescore_finished_beams` and local text guidance, its FR-DEC-10 score is
+  recomputed with the alpha of the current step.
 - **FR-DEC-7 (Candidate proposal).** For each living beam, the model's
   next-token logits (conditioned on prompt + generated ids) are converted to
   log-probabilities via log-softmax over the full vocabulary; the top
@@ -498,6 +500,8 @@ and
 | `candidate_pool_multiplier` | 4 |
 | `evidence_token_injection` | `true` |
 | `no_repeat_ngram_size` | 3 |
+| `rescore_finished_beams` (experimental, ADR-0017) | `False` |
+| `persistent_novelty` (experimental, ADR-0017) | `False` |
 
 ### 6.3 Soft contextual guidance — v8 (FR-DEC2)
 

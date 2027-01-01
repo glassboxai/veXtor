@@ -31,6 +31,7 @@ from .intent import FORBIDDEN_START_WORDS, transform_query_graph
 from .text_semantics import (
     SpacyTextSemanticEmbedder,
     TextSemanticEmbedder,
+    accumulated_novelty,
     answer_coverage,
     continuation_novelty,
     query_evidence_relevance,
@@ -165,6 +166,10 @@ class DecoderConfig:
     candidate_pool_multiplier: int = DEFAULT_CANDIDATE_POOL_MULTIPLIER
     evidence_token_injection: bool = True
     no_repeat_ngram_size: int = DEFAULT_NO_REPEAT_NGRAM_SIZE
+    #: Experimental (ADR-0017): rank finished beams with the current alpha.
+    rescore_finished_beams: bool = False
+    #: Experimental (ADR-0017): keep the novelty penalty after later tokens.
+    persistent_novelty: bool = False
 
     def __post_init__(self) -> None:
         """Validate every hyperparameter before any model call (SPEC ERR-1)."""
@@ -374,6 +379,7 @@ class VextorDecoder:
         graph_query_score: float,
         evidence_units: tuple[_EvidenceUnit, ...],
         anchor_unit: _EvidenceUnit | None,
+        persistent_novelty: bool = False,
     ) -> _TextScores:
         """Score ``text`` against the query and the soft evidence units.
 
@@ -403,7 +409,8 @@ class VextorDecoder:
             evidence_precision_score = text_evidence_precision(
                 text, text_embedding, anchor_unit.text, anchor_unit.embedding
             )
-            incremental_novelty_score = continuation_novelty(text, anchor_unit.text)
+            novelty = accumulated_novelty if persistent_novelty else continuation_novelty
+            incremental_novelty_score = novelty(text, anchor_unit.text)
             completion_score = (
                 evidence_precision_score * coverage
                 if self._is_terminal_sequence(sequence)
@@ -531,8 +538,9 @@ class VextorDecoder:
         prompt_ids = self._tokenizer.encode(self.build_prompt(context, query))
         logger.debug("decoder: prompt encoded to %d token ids", len(prompt_ids))
 
-        # FR-DEC-3: generated ids, LLM accumulation, and current rank.
-        beams: list[tuple[tuple[int, ...], float, float]] = [((), 0.0, 0.0)]
+        # FR-DEC-3: generated ids, LLM accumulation, current rank, and the
+        # semantic potential behind that rank.
+        beams: list[tuple[tuple[int, ...], float, float, float]] = [((), 0.0, 0.0, 0.0)]
 
         trace_steps: list[StepTrace] = []
 
@@ -550,13 +558,15 @@ class VextorDecoder:
                 len(beams),
             )
 
-            all_candidates: list[tuple[tuple[int, ...], float, float]] = []
+            all_candidates: list[tuple[tuple[int, ...], float, float, float]] = []
             step_candidates: list[CandidateTrace] = []
 
-            for generated_seq, llm_total, score in beams:
+            for generated_seq, llm_total, score, semantic in beams:
                 # FR-DEC-6: finished beams are carried over unchanged.
                 if self._is_terminal_sequence(generated_seq):
-                    all_candidates.append((generated_seq, llm_total, score))
+                    if config.rescore_finished_beams and use_local_text:
+                        score = _potential_score(alpha, llm_total, len(generated_seq), semantic)
+                    all_candidates.append((generated_seq, llm_total, score, semantic))
                     continue
 
                 # FR-DEC-7: candidate proposal over the full-vocabulary softmax.
@@ -663,6 +673,7 @@ class VextorDecoder:
                             graph_query_score,
                             evidence_units,
                             anchor_unit,
+                            config.persistent_novelty,
                         )
                         query_score = scores.query_score
                         context_score = scores.context_score
@@ -704,10 +715,9 @@ class VextorDecoder:
                             )
                     new_llm_total = llm_total + llm_score
                     if use_local_text:
-                        normalized_llm = new_llm_total / (
-                            len(hypothetical_seq) ** LLM_LENGTH_EXPONENT
+                        new_score = _potential_score(
+                            alpha, new_llm_total, len(hypothetical_seq), semantic_score
                         )
-                        new_score = alpha * normalized_llm + (1 - alpha) * semantic_score
                     else:
                         # Keep graph-only injected test doubles and legacy compatibility
                         # behavior stable when no text representation is available.
@@ -720,7 +730,9 @@ class VextorDecoder:
                                        context_score, soft_support_score, evidence_precision_score,
                                        completion_score, incremental_novelty_score, evidence_injected)
                     )
-                    all_candidates.append((hypothetical_seq, new_llm_total, new_score))
+                    all_candidates.append(
+                        (hypothetical_seq, new_llm_total, new_score, semantic_score)
+                    )
                     valid_candidates_in_beam += 1
 
             # FR-DEC-12: state-space pruning / token reinjection (stable sort).
@@ -735,7 +747,7 @@ class VextorDecoder:
                 valid_candidates_in_beam,
                 len(step_candidates) - valid_candidates_in_beam,
             )
-            for rank, (sequence, _, beam_score) in enumerate(beams):
+            for rank, (sequence, _, beam_score, _) in enumerate(beams):
                 logger.debug(
                     "decoder: step %d beam %d score=%.6f text=%r",
                     step,
@@ -751,9 +763,9 @@ class VextorDecoder:
                         alpha=alpha,
                         candidates=tuple(step_candidates),
                         winning_texts=tuple(
-                            self._tokenizer.decode(seq) for seq, _, _ in beams
+                            self._tokenizer.decode(seq) for seq, _, _, _ in beams
                         ),
-                        winning_scores=tuple(score for _, _, score in beams),
+                        winning_scores=tuple(score for _, _, score, _ in beams),
                     )
                 )
 
@@ -761,7 +773,7 @@ class VextorDecoder:
             # in a stop token; an empty beam does not block termination
             # (prototype semantics: only non-empty, non-stop beams do).
             if all(
-                not seq or self._is_terminal_sequence(seq) for seq, _, _ in beams
+                not seq or self._is_terminal_sequence(seq) for seq, _, _, _ in beams
             ):
                 logger.debug("decoder: early stop at step %d (all beams terminal)", step)
                 break
@@ -798,6 +810,7 @@ class VextorDecoder:
                 final_graph_query_score,
                 evidence_units,
                 anchor_unit,
+                config.persistent_novelty,
             )
             final_query_score = final_scores.query_score
             final_context_score = final_scores.context_score
@@ -834,6 +847,14 @@ class VextorDecoder:
             completion_score=final_completion_score,
             incremental_novelty_score=final_incremental_novelty_score,
         )
+
+
+def _potential_score(
+    alpha: float, llm_total: float, length: int, semantic_score: float
+) -> float:
+    """Length-normalized likelihood blended with semantics (SPEC FR-DEC-10)."""
+    normalized_llm: float = llm_total / length**LLM_LENGTH_EXPONENT
+    return alpha * normalized_llm + (1 - alpha) * semantic_score
 
 
 def _logsumexp(x: npt.NDArray[np.floating]) -> float:

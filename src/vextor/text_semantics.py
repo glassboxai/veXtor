@@ -207,6 +207,22 @@ def continuation_novelty(candidate: str, evidence: str) -> float:
     return 0.0 if covered else 1.0
 
 
+def accumulated_novelty(candidate: str, evidence: str) -> float:
+    """Whether any word so far is uncovered, not only the last one.
+
+    Applies :func:`continuation_novelty` to every word prefix, so a penalty
+    survives the punctuation and words that follow (ADR-0017, experimental).
+    """
+    lowered = candidate.lower()
+    return max(
+        (
+            continuation_novelty(lowered[: match.end()], evidence)
+            for match in _CONTENT_TOKEN.finditer(lowered)
+        ),
+        default=0.0,
+    )
+
+
 def _lexical_overlap(left: str, right: str) -> float:
     """Cosine-style overlap of the two texts' content-term sets."""
     left_terms = _content_terms(left)

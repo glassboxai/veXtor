@@ -497,6 +497,8 @@ call (SPEC ERR-1). Every default is a named module constant.
 | `continuation_novelty_weight` | 0.15 | `DEFAULT_CONTINUATION_NOVELTY_WEIGHT` | novelty penalty |
 | `candidate_pool_multiplier` | 4 | `DEFAULT_CANDIDATE_POOL_MULTIPLIER` | proposals per beam |
 | `no_repeat_ngram_size` | 3 | `DEFAULT_NO_REPEAT_NGRAM_SIZE` | repetition window |
+| `rescore_finished_beams` | `False` | — | experimental (ADR-0017): rank finished beams with the current alpha |
+| `persistent_novelty` | `False` | — | experimental (ADR-0017): keep the novelty penalty after later tokens |
 | `context_grounding` | `True` | — | enable evidence units |
 | `evidence_token_injection` | `True` | — | allow anchor-token injection |
 | `collect_trace` | `False` | — | record `StepTrace` per step |
