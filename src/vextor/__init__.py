@@ -38,7 +38,7 @@ from .extraction import GraphExtractor, RobustSpacyGraphExtractor, SpacyGraphExt
 from .graph import EMPTY_GRAPH_MARKER, KnowledgeGraph, Triplet, format_graph_as_string
 from .intent import FORBIDDEN_START_WORDS, PLACEHOLDER_MAP, transform_query_graph
 
-__version__ = "11.0.0"
+__version__ = "11.1.0"
 
 __all__ = [
     "EMPTY_GRAPH_MARKER",

@@ -81,8 +81,6 @@ def main() -> None:
         DecoderConfig(
             beam_width=3,
             max_new_tokens=args.max_new_tokens,
-            alpha_start=0.8,
-            alpha_end=0.2,
         ),
     )
 

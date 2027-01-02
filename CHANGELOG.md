@@ -6,6 +6,8 @@ All notable changes to veXtor are documented here. The format follows
 
 ## [Unreleased]
 
+## [11.1.0] - 2027-01-02
+
 ### Added
 
 - `vextor_nexis` (`src/vextor_nexis/`): out-of-core integration package that
@@ -15,15 +17,20 @@ All notable changes to veXtor are documented here. The format follows
   `python -m vextor_nexis export`. Imports only the public `vextor` API; no
   core module, behavior or golden baseline changed (SPEC NFR-API-6).
 
-- Experimental `DecoderConfig` switches `rescore_finished_beams` and
-  `persistent_novelty`, off by default, with a real GPT-2 ablation script and
-  report (ADR-0017). Default behavior is unchanged.
+- `DecoderConfig.rescore_finished_beams` and `DecoderConfig.alpha_range`, a
+  real GPT-2 ablation script, a held-out question set and a report (ADR-0017).
 
 - Repository publication material: new README, `CITATION.cff`, issue and pull
   request templates, a Windows CI job.
 
 ### Changed
 
+- **Default guidance mixes fewer unrelated facts into answers** (ADR-0017), so
+  many default answers change. Finished beams are ranked with the current
+  alpha, and with text guidance the default alphas are 0.3 to 0.1 instead of
+  0.9 to 0.2. To restore 11.0.0 behavior, set `alpha_start=0.9`,
+  `alpha_end=0.2` and `rescore_finished_beams=False`. Unset alphas now read
+  as `None`. Graph-only decoding (`context_grounding=False`) is unchanged.
 - The context-guidance demos support `.venv` on macOS/Linux as well as Windows.
 - The missing-extra error of the Hugging Face backend now installs from this
   repository: the PyPI name `vextor` belongs to an unrelated project.

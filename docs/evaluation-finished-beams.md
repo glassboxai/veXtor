@@ -1,7 +1,9 @@
 # Finished-beam rescoring evaluation — 2027-01-01
 
 Development evidence for [ADR-0017](adr/0017-finished-beam-rescoring.md), not
-a guarantee of correctness. Both switches are experimental and off by default.
+a guarantee of correctness. Since 11.1.0 the library uses `rescore` with alpha
+0.3 to 0.1. "Library defaults" below means those of 11.0.0. The `novelty` and
+`both` variants need commit `6d44537`; their switch was later removed.
 
 ## Setup
 

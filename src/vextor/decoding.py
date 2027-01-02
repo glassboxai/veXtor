@@ -31,7 +31,6 @@ from .intent import FORBIDDEN_START_WORDS, transform_query_graph
 from .text_semantics import (
     SpacyTextSemanticEmbedder,
     TextSemanticEmbedder,
-    accumulated_novelty,
     answer_coverage,
     continuation_novelty,
     query_evidence_relevance,
@@ -56,11 +55,17 @@ DEFAULT_BEAM_WIDTH = 3
 DEFAULT_MAX_NEW_TOKENS = 30
 """Default generation budget in tokens (SPEC §6.2)."""
 
-DEFAULT_ALPHA_START = 0.9
-"""Default likelihood weight at the first decoding step (SPEC FR-DEC-4)."""
+DEFAULT_ALPHA_START = 0.3
+"""Default first-step likelihood weight with text guidance (SPEC FR-DEC-4)."""
 
-DEFAULT_ALPHA_END = 0.2
-"""Default likelihood weight at the last decoding step (SPEC FR-DEC-4)."""
+DEFAULT_ALPHA_END = 0.1
+"""Default last-step likelihood weight with text guidance (SPEC FR-DEC-4)."""
+
+GRAPH_ONLY_ALPHA_START = 0.9
+"""Default first-step likelihood weight of graph-only scoring (FR-DEC-4)."""
+
+GRAPH_ONLY_ALPHA_END = 0.2
+"""Default last-step likelihood weight of graph-only scoring (FR-DEC-4)."""
 
 DEFAULT_QUERY_WEIGHT = 0.50
 """Default weight of the query-alignment signal (SPEC FR-DEC-10)."""
@@ -153,8 +158,9 @@ class DecoderConfig:
 
     beam_width: int = DEFAULT_BEAM_WIDTH
     max_new_tokens: int = DEFAULT_MAX_NEW_TOKENS
-    alpha_start: float = DEFAULT_ALPHA_START
-    alpha_end: float = DEFAULT_ALPHA_END
+    #: ``None`` selects the default of the scoring mode (SPEC FR-DEC-4).
+    alpha_start: float | None = None
+    alpha_end: float | None = None
     collect_trace: bool = False
     context_grounding: bool = True
     query_weight: float = DEFAULT_QUERY_WEIGHT
@@ -166,10 +172,8 @@ class DecoderConfig:
     candidate_pool_multiplier: int = DEFAULT_CANDIDATE_POOL_MULTIPLIER
     evidence_token_injection: bool = True
     no_repeat_ngram_size: int = DEFAULT_NO_REPEAT_NGRAM_SIZE
-    #: Experimental (ADR-0017): rank finished beams with the current alpha.
-    rescore_finished_beams: bool = False
-    #: Experimental (ADR-0017): keep the novelty penalty after later tokens.
-    persistent_novelty: bool = False
+    #: Rank finished beams with the current alpha (SPEC FR-DEC-6, ADR-0017).
+    rescore_finished_beams: bool = True
 
     def __post_init__(self) -> None:
         """Validate every hyperparameter before any model call (SPEC ERR-1)."""
@@ -192,6 +196,8 @@ class DecoderConfig:
             "continuation_novelty_weight",
         ):
             value = getattr(self, name)
+            if value is None and name in ("alpha_start", "alpha_end"):
+                continue
             if not math.isfinite(value) or not WEIGHT_MIN <= value <= WEIGHT_MAX:
                 logger.error("config: invalid %s=%r", name, value)
                 raise ConfigurationError(f"{name} must be in [0, 1], got {value}")
@@ -213,6 +219,18 @@ class DecoderConfig:
                 f"got {self.candidate_pool_multiplier}"
             )
         logger.debug("config: validated %r", self)
+
+    def alpha_range(self, text_guidance: bool) -> tuple[float, float]:
+        """Resolve the first and last alpha for a scoring mode (FR-DEC-4)."""
+        start, end = (
+            (DEFAULT_ALPHA_START, DEFAULT_ALPHA_END)
+            if text_guidance
+            else (GRAPH_ONLY_ALPHA_START, GRAPH_ONLY_ALPHA_END)
+        )
+        return (
+            start if self.alpha_start is None else self.alpha_start,
+            end if self.alpha_end is None else self.alpha_end,
+        )
 
 
 @dataclass(frozen=True)
@@ -379,7 +397,6 @@ class VextorDecoder:
         graph_query_score: float,
         evidence_units: tuple[_EvidenceUnit, ...],
         anchor_unit: _EvidenceUnit | None,
-        persistent_novelty: bool = False,
     ) -> _TextScores:
         """Score ``text`` against the query and the soft evidence units.
 
@@ -409,8 +426,7 @@ class VextorDecoder:
             evidence_precision_score = text_evidence_precision(
                 text, text_embedding, anchor_unit.text, anchor_unit.embedding
             )
-            novelty = accumulated_novelty if persistent_novelty else continuation_novelty
-            incremental_novelty_score = novelty(text, anchor_unit.text)
+            incremental_novelty_score = continuation_novelty(text, anchor_unit.text)
             completion_score = (
                 evidence_precision_score * coverage
                 if self._is_terminal_sequence(sequence)
@@ -543,13 +559,14 @@ class VextorDecoder:
         beams: list[tuple[tuple[int, ...], float, float, float]] = [((), 0.0, 0.0, 0.0)]
 
         trace_steps: list[StepTrace] = []
+        alpha_start, alpha_end = config.alpha_range(use_local_text)
 
         for step in range(config.max_new_tokens):
             # FR-DEC-4: alpha schedule.
             progress = (
                 step / (config.max_new_tokens - 1) if config.max_new_tokens > 1 else 1
             )
-            alpha = config.alpha_start - (config.alpha_start - config.alpha_end) * progress
+            alpha = alpha_start - (alpha_start - alpha_end) * progress
             logger.debug(
                 "decoder: step %d/%d alpha=%.4f beams=%d",
                 step,
@@ -673,7 +690,6 @@ class VextorDecoder:
                             graph_query_score,
                             evidence_units,
                             anchor_unit,
-                            config.persistent_novelty,
                         )
                         query_score = scores.query_score
                         context_score = scores.context_score
@@ -810,7 +826,6 @@ class VextorDecoder:
                 final_graph_query_score,
                 evidence_units,
                 anchor_unit,
-                config.persistent_novelty,
             )
             final_query_score = final_scores.query_score
             final_context_score = final_scores.context_score

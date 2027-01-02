@@ -5,7 +5,7 @@ into a semantically guided decoder. It is the narrative companion to the
 normative specification (`docs/specification/SPEC.md`): where the two
 disagree, the specification wins and this document is the bug.
 
-- **Version:** 11.0.0
+- **Version:** 11.1.0
 - **License:** AGPL-3.0-or-later
 - **Audience:** contributors, integrators writing a backend, reviewers
   auditing behavior.
@@ -367,14 +367,20 @@ query = 0.5·query + 0.5·coverage
 
 ```mermaid
 flowchart LR
-    S["step 0"] -->|"α = α_start = 0.9"| A["likelihood dominates"]
+    S["step 0"] -->|"α = α_start = 0.3"| A["likelihood weighs most"]
     A --> B["α decays linearly"]
-    B -->|"last step: α = α_end = 0.2"| C["semantics dominate"]
+    B -->|"last step: α = α_end = 0.1"| C["semantics dominate"]
 ```
 
 `α = α_start − (α_start − α_end) · progress`, where `progress` is the
 fraction of the token budget consumed. Early tokens stay fluent; late tokens
-are pulled toward the query's structure.
+are pulled toward the query's structure. The values shown are the defaults
+with text guidance; graph-only scoring defaults to 0.9 → 0.2, as the prototype.
+
+A finished beam is not expanded, but with text guidance its score is
+recomputed at every step with the current `α` (`rescore_finished_beams`).
+Without this, a beam that keeps growing would gain an advantage only because
+`α` falls (ADR-0017).
 
 ### 7.4 Filters and pruning
 
@@ -487,8 +493,8 @@ call (SPEC ERR-1). Every default is a named module constant.
 |---|---|---|---|
 | `beam_width` | 3 | `DEFAULT_BEAM_WIDTH` | beams kept per step |
 | `max_new_tokens` | 30 | `DEFAULT_MAX_NEW_TOKENS` | generation budget |
-| `alpha_start` | 0.9 | `DEFAULT_ALPHA_START` | likelihood weight at step 0 |
-| `alpha_end` | 0.2 | `DEFAULT_ALPHA_END` | likelihood weight at the last step |
+| `alpha_start` | `None` → 0.3 (graph-only: 0.9) | `DEFAULT_ALPHA_START`, `GRAPH_ONLY_ALPHA_START` | likelihood weight at step 0 |
+| `alpha_end` | `None` → 0.1 (graph-only: 0.2) | `DEFAULT_ALPHA_END`, `GRAPH_ONLY_ALPHA_END` | likelihood weight at the last step |
 | `query_weight` | 0.50 | `DEFAULT_QUERY_WEIGHT` | query-alignment weight |
 | `context_weight` | 0.25 | `DEFAULT_CONTEXT_WEIGHT` | context-alignment weight |
 | `triplet_support_weight` | 0.05 | `DEFAULT_TRIPLET_SUPPORT_WEIGHT` | exact-triplet support weight |
@@ -497,8 +503,7 @@ call (SPEC ERR-1). Every default is a named module constant.
 | `continuation_novelty_weight` | 0.15 | `DEFAULT_CONTINUATION_NOVELTY_WEIGHT` | novelty penalty |
 | `candidate_pool_multiplier` | 4 | `DEFAULT_CANDIDATE_POOL_MULTIPLIER` | proposals per beam |
 | `no_repeat_ngram_size` | 3 | `DEFAULT_NO_REPEAT_NGRAM_SIZE` | repetition window |
-| `rescore_finished_beams` | `False` | — | experimental (ADR-0017): rank finished beams with the current alpha |
-| `persistent_novelty` | `False` | — | experimental (ADR-0017): keep the novelty penalty after later tokens |
+| `rescore_finished_beams` | `True` | — | rank finished beams with the current alpha (text guidance only) |
 | `context_grounding` | `True` | — | enable evidence units |
 | `evidence_token_injection` | `True` | — | allow anchor-token injection |
 | `collect_trace` | `False` | — | record `StepTrace` per step |

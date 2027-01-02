@@ -6,7 +6,7 @@ type: software
 authors:
   - given-names: Rogelio
     family-names: Pomares Lara
-version: 11.0.0
+version: 11.1.0
 date-released: "2026-11-29"
 license: AGPL-3.0-or-later
 repository-code: https://github.com/glassboxai/veXtor

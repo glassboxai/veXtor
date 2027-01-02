@@ -28,7 +28,7 @@ from .view import (
     graph_view,
 )
 
-__version__ = "11.0.0"
+__version__ = "11.1.0"
 
 __all__ = [
     "EDGE_KIND",

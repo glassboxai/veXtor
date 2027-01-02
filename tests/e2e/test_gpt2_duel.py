@@ -15,9 +15,9 @@ transformers 4.57.3, GPT-2 default revision, seed 0):
 - with ``context_grounding=False`` (the prototype had no context guidance),
   production output equals the notebook-recorded ``" Kaelen Voss."``;
 - with the default context guidance, added in v6-v10, the answer names
-  Kaelen Voss. Its exact text is not pinned: the measured 11.0.0 output,
-  ``" The Quantum-Flux Engine was invented by Kaelen Voss in the year
-  3042."``, adds a year that the context gives for another event (DISC-015);
+  Kaelen Voss and does not add the year 3042, which the context gives for
+  another event (the 11.0.0 output did; ADR-0017). Its exact text is not
+  pinned (DISC-015);
 - production output is deterministic across fresh decoder runs;
 - the verbatim prototype decoder (quirk intact) still finishes on the
   bare newline — the sanctioned DISC-005 divergence, demonstrated e2e.
@@ -68,7 +68,13 @@ def gpt2():
     return load_gpt2(device="cpu")
 
 
-def _run_production(gpt2, *, context_grounding: bool = True) -> str:
+def _run_production(
+    gpt2,
+    *,
+    context_grounding: bool = True,
+    alpha_start: float | None = 0.8,
+    alpha_end: float | None = 0.2,
+) -> str:
     model, adapter = gpt2
     return VextorDecoder(model, adapter).generate(
         CONTEXT,
@@ -76,8 +82,8 @@ def _run_production(gpt2, *, context_grounding: bool = True) -> str:
         DecoderConfig(
             beam_width=3,
             max_new_tokens=20,
-            alpha_start=0.8,
-            alpha_end=0.2,
+            alpha_start=alpha_start,
+            alpha_end=alpha_end,
             context_grounding=context_grounding,
         ),
     ).text
@@ -133,9 +139,13 @@ def test_production_duel_reproduces_notebook_recording(gpt2) -> None:
 
 
 @pytest.mark.slow
-def test_context_guided_duel_names_the_inventor(gpt2) -> None:
-    """Default context guidance: the answer names the inventor (DISC-015)."""
-    assert "Kaelen Voss" in _run_production(gpt2)
+@pytest.mark.parametrize("alphas", [(0.8, 0.2), (None, None)])
+def test_context_guided_duel_names_only_the_inventor(gpt2, alphas) -> None:
+    """Context guidance names the inventor without the unrelated year
+    (ADR-0017), with the duel's alphas and with the defaults."""
+    output = _run_production(gpt2, alpha_start=alphas[0], alpha_end=alphas[1])
+    assert "Kaelen Voss" in output
+    assert "3042" not in output
 
 
 @pytest.mark.slow

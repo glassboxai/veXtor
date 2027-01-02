@@ -1,4 +1,4 @@
-"""Compare the experimental guidance switches with real GPT-2 (ADR-0017).
+"""Compare guidance with and without rescoring, using real GPT-2 (ADR-0017).
 
 Runs the bundled evaluation questions, the transfer cases and the GPT-2 duel
 with each variant, and writes every answer and the per-step beam scores as
@@ -29,10 +29,8 @@ from typing import Any
 GPT2_REVISION = "607a30d783dfa663caf39e06633721c8d4cfcd7e"
 
 VARIANTS: dict[str, dict[str, bool]] = {
-    "base": {},
+    "base": {"rescore_finished_beams": False},
     "rescore": {"rescore_finished_beams": True},
-    "novelty": {"persistent_novelty": True},
-    "both": {"rescore_finished_beams": True, "persistent_novelty": True},
 }
 
 DUEL = {

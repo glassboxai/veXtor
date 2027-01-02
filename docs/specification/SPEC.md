@@ -1,6 +1,6 @@
 # veXtor — Formal Behavioral Specification
 
-**Status:** Canonical (v11.0.0)
+**Status:** Canonical (v11.1.0)
 **Derived from:** `_bootstrap/documentation/veXtorPaper2.pdf` (intended behavior)
 and `_bootstrap/prototype/veXtor.ipynb` (observed behavior)
 **Precedence:** See `AGENTS.md` §Instruction precedence. This document is the
@@ -359,6 +359,9 @@ tokenizer:
   `max_new_tokens`:
   `progress = step / (max_new_tokens - 1)` (`1` if `max_new_tokens <= 1`);
   `alpha = alpha_start - (alpha_start - alpha_end) * progress`.
+  An unset `alpha_start` or `alpha_end` (`None`) takes the default of the
+  FR-DEC-10 scoring mode: `0.3` and `0.1` with local text guidance, `0.9` and
+  `0.2` (the prototype's) on the graph-only path (ADR-0017).
 - **FR-DEC-5 (Terminal sequences).** EOS always terminates a sequence. `!`
   terminates when decoded as its final character. `.` terminates when decoded
   as its final character **except** when it immediately follows a single digit
@@ -368,10 +371,11 @@ tokenizer:
   enumeration inside an answer. At step 0 it remains rejected by FR-DEC-8 as a
   whitespace-only, empty start.
 - **FR-DEC-6 (Finished beams).** A beam ending in a terminal sequence per
-  FR-DEC-5 is carried into the candidate pool unchanged (no expansion, score
-  frozen). Experimental, off by default (ADR-0017): with
-  `rescore_finished_beams` and local text guidance, its FR-DEC-10 score is
-  recomputed with the alpha of the current step.
+  FR-DEC-5 is carried into the candidate pool without expansion. With
+  local text guidance and `rescore_finished_beams` (default), its FR-DEC-10
+  score is recomputed with the alpha of the current step, so that finished
+  and growing beams are compared on equal terms (ADR-0017). Otherwise, and
+  always on the graph-only path, its score is frozen.
 - **FR-DEC-7 (Candidate proposal).** For each living beam, the model's
   next-token logits (conditioned on prompt + generated ids) are converted to
   log-probabilities via log-softmax over the full vocabulary; the top
@@ -488,8 +492,8 @@ and
 |------------------|---------|
 | `beam_width`     | 3       |
 | `max_new_tokens` | 30      |
-| `alpha_start`    | 0.9     |
-| `alpha_end`      | 0.2     |
+| `alpha_start`    | `None`: 0.3 with text guidance, 0.9 graph-only |
+| `alpha_end`      | `None`: 0.1 with text guidance, 0.2 graph-only |
 | `context_grounding` | `true` (v8 semantic context signal) |
 | `query_weight` | 0.50 |
 | `context_weight` | 0.25 |
@@ -500,8 +504,7 @@ and
 | `candidate_pool_multiplier` | 4 |
 | `evidence_token_injection` | `true` |
 | `no_repeat_ngram_size` | 3 |
-| `rescore_finished_beams` (experimental, ADR-0017) | `False` |
-| `persistent_novelty` (experimental, ADR-0017) | `False` |
+| `rescore_finished_beams` | `true` |
 
 ### 6.3 Soft contextual guidance — v8 (FR-DEC2)
 
