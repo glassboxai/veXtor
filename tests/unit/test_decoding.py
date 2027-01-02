@@ -293,12 +293,15 @@ class TestDecodingBehavior:
 class TestAlphaSchedule:
     def test_alpha_decays_linearly(self) -> None:
         scenario = _decoder_for(scenarios.scenario_max_new_tokens_cutoff)
-        config = DecoderConfig(collect_trace=True, **scenario.kwargs)
+        config = DecoderConfig(
+            # Likelihood-led values, so that the scenario uses its whole budget.
+            alpha_start=0.9, alpha_end=0.2, collect_trace=True, **scenario.kwargs
+        )
         result = scenario.decoder.generate(scenario.context, scenario.query, config)
         assert result.trace is not None
         alphas = [step.alpha for step in result.trace]
-        assert alphas[0] == pytest.approx(config.alpha_range(text_guidance=True)[0])
-        assert alphas[-1] == pytest.approx(config.alpha_range(text_guidance=True)[1])
+        assert alphas[0] == pytest.approx(0.9)
+        assert alphas[-1] == pytest.approx(0.2)
         assert alphas == sorted(alphas, reverse=True)
 
 
