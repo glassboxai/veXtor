@@ -37,7 +37,7 @@ def main() -> None:
     guided = decoder.generate(
         CONTEXT,
         QUERY,
-        DecoderConfig(beam_width=3, max_new_tokens=20, alpha_start=0.8, alpha_end=0.2),
+        DecoderConfig(beam_width=3, max_new_tokens=20),
     )
 
     print("standard GPT-2 beam search (same prompt, no guidance)...")

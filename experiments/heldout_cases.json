@@ -1,0 +1,521 @@
+[
+ {
+  "id": "bakery_opened",
+  "query": "Who opened the Harbor Lane bakery?",
+  "context": "Nora Bellweather opened the Harbor Lane bakery in 1987. Her nephew Tobias Crane took over the business in 2009. The bakery sells rye bread to three local hotels. A flood damaged the ovens in 2016.",
+  "required": [
+   [
+    "Bellweather"
+   ]
+  ],
+  "foreign": [
+   "Tobias",
+   "Crane",
+   "2009",
+   "2016"
+  ],
+  "sentences": 1
+ },
+ {
+  "id": "bakery_flood",
+  "query": "What did the flood damage?",
+  "context": "Nora Bellweather opened the Harbor Lane bakery in 1987. Her nephew Tobias Crane took over the business in 2009. The bakery sells rye bread to three local hotels. A flood damaged the ovens in 2016.",
+  "required": [
+   [
+    "ovens"
+   ]
+  ],
+  "foreign": [
+   "1987",
+   "2009",
+   "Tobias",
+   "Nora",
+   "rye"
+  ],
+  "sentences": 1
+ },
+ {
+  "id": "bakery_sells",
+  "query": "What does the bakery sell to local hotels?",
+  "context": "Nora Bellweather opened the Harbor Lane bakery in 1987. Her nephew Tobias Crane took over the business in 2009. The bakery sells rye bread to three local hotels. A flood damaged the ovens in 2016.",
+  "required": [
+   [
+    "rye"
+   ]
+  ],
+  "foreign": [
+   "1987",
+   "2009",
+   "2016",
+   "Tobias",
+   "Nora"
+  ],
+  "sentences": 1
+ },
+ {
+  "id": "bridge_designer",
+  "query": "Who designed the Tarn Valley bridge?",
+  "context": "The Tarn Valley bridge was designed by the architect Ilse Marrow. Construction began in 1954 and lasted six years. Steel for the bridge came from a mill in Dunford. The bridge carries twelve thousand cars each day.",
+  "required": [
+   [
+    "Marrow"
+   ]
+  ],
+  "foreign": [
+   "1954",
+   "Dunford",
+   "twelve"
+  ],
+  "sentences": 1
+ },
+ {
+  "id": "bridge_steel",
+  "query": "Where did the steel for the bridge come from?",
+  "context": "The Tarn Valley bridge was designed by the architect Ilse Marrow. Construction began in 1954 and lasted six years. Steel for the bridge came from a mill in Dunford. The bridge carries twelve thousand cars each day.",
+  "required": [
+   [
+    "Dunford"
+   ]
+  ],
+  "foreign": [
+   "1954",
+   "Ilse",
+   "Marrow",
+   "twelve"
+  ],
+  "sentences": 1
+ },
+ {
+  "id": "bridge_traffic",
+  "query": "How many cars does the bridge carry each day?",
+  "context": "The Tarn Valley bridge was designed by the architect Ilse Marrow. Construction began in 1954 and lasted six years. Steel for the bridge came from a mill in Dunford. The bridge carries twelve thousand cars each day.",
+  "required": [
+   [
+    "twelve thousand",
+    "12,000"
+   ]
+  ],
+  "foreign": [
+   "1954",
+   "Dunford",
+   "Marrow",
+   "six"
+  ],
+  "sentences": 1
+ },
+ {
+  "id": "whale_funding",
+  "query": "Who funded the project?",
+  "context": "Researchers tagged a humpback whale named Pearl near Iceland in March. Pearl swam to the Caribbean in seven weeks. The tag recorded water temperature and depth. The project was funded by the Lindqvist Foundation.",
+  "required": [
+   [
+    "Lindqvist"
+   ]
+  ],
+  "foreign": [
+   "Pearl",
+   "Iceland",
+   "Caribbean",
+   "seven",
+   "March"
+  ],
+  "sentences": 1
+ },
+ {
+  "id": "whale_tag",
+  "query": "What did the tag record?",
+  "context": "Researchers tagged a humpback whale named Pearl near Iceland in March. Pearl swam to the Caribbean in seven weeks. The tag recorded water temperature and depth. The project was funded by the Lindqvist Foundation.",
+  "required": [
+   [
+    "temperature"
+   ],
+   [
+    "depth"
+   ]
+  ],
+  "foreign": [
+   "Iceland",
+   "Caribbean",
+   "seven",
+   "Lindqvist",
+   "March"
+  ],
+  "sentences": 1
+ },
+ {
+  "id": "whale_destination",
+  "query": "Where did Pearl swim?",
+  "context": "Researchers tagged a humpback whale named Pearl near Iceland in March. Pearl swam to the Caribbean in seven weeks. The tag recorded water temperature and depth. The project was funded by the Lindqvist Foundation.",
+  "required": [
+   [
+    "Caribbean"
+   ]
+  ],
+  "foreign": [
+   "Iceland",
+   "Lindqvist",
+   "March",
+   "temperature"
+  ],
+  "sentences": 1
+ },
+ {
+  "id": "museum_clocks",
+  "query": "What did Dalia Fenwick acquire in 2011?",
+  "context": "The Orsett Museum moved to a former railway station in 1998. Admission is free on Sundays. Curator Dalia Fenwick acquired a collection of brass clocks in 2011. The museum closes for repairs every January.",
+  "required": [
+   [
+    "clocks"
+   ]
+  ],
+  "foreign": [
+   "1998",
+   "Sunday",
+   "January",
+   "railway"
+  ],
+  "sentences": 1
+ },
+ {
+  "id": "museum_free",
+  "query": "When is admission free?",
+  "context": "The Orsett Museum moved to a former railway station in 1998. Admission is free on Sundays. Curator Dalia Fenwick acquired a collection of brass clocks in 2011. The museum closes for repairs every January.",
+  "required": [
+   [
+    "Sunday"
+   ]
+  ],
+  "foreign": [
+   "1998",
+   "2011",
+   "January",
+   "Fenwick"
+  ],
+  "sentences": 1
+ },
+ {
+  "id": "museum_repairs",
+  "query": "When does the museum close for repairs?",
+  "context": "The Orsett Museum moved to a former railway station in 1998. Admission is free on Sundays. Curator Dalia Fenwick acquired a collection of brass clocks in 2011. The museum closes for repairs every January.",
+  "required": [
+   [
+    "January"
+   ]
+  ],
+  "foreign": [
+   "1998",
+   "2011",
+   "Sunday",
+   "Fenwick"
+  ],
+  "sentences": 1
+ },
+ {
+  "id": "vaccine_leader",
+  "query": "Who led the clinical trial?",
+  "context": "Doctor Amara Oduya led a clinical trial with 400 volunteers. The trial tested a nasal vaccine against influenza. Eleven volunteers reported mild headaches. The results were published in May 2031.",
+  "required": [
+   [
+    "Oduya"
+   ]
+  ],
+  "foreign": [
+   "Eleven",
+   "2031",
+   "headaches"
+  ],
+  "sentences": 1
+ },
+ {
+  "id": "vaccine_tested",
+  "query": "What did the trial test?",
+  "context": "Doctor Amara Oduya led a clinical trial with 400 volunteers. The trial tested a nasal vaccine against influenza. Eleven volunteers reported mild headaches. The results were published in May 2031.",
+  "required": [
+   [
+    "nasal"
+   ],
+   [
+    "vaccine"
+   ]
+  ],
+  "foreign": [
+   "400",
+   "Eleven",
+   "2031",
+   "Oduya",
+   "headaches"
+  ],
+  "sentences": 1
+ },
+ {
+  "id": "vaccine_published",
+  "query": "When were the results published?",
+  "context": "Doctor Amara Oduya led a clinical trial with 400 volunteers. The trial tested a nasal vaccine against influenza. Eleven volunteers reported mild headaches. The results were published in May 2031.",
+  "required": [
+   [
+    "May 2031"
+   ]
+  ],
+  "foreign": [
+   "400",
+   "Eleven",
+   "Oduya",
+   "headaches"
+  ],
+  "sentences": 1
+ },
+ {
+  "id": "farm_export",
+  "query": "What does the farm export to Japan?",
+  "context": "The Pellworth farm grows lavender on forty hectares. Its owner, Simon Achterberg, installed solar panels in 2022. Bees from the farm produce two tons of honey each summer. The farm exports lavender oil to Japan.",
+  "required": [
+   [
+    "lavender oil"
+   ]
+  ],
+  "foreign": [
+   "2022",
+   "forty",
+   "Simon",
+   "honey"
+  ],
+  "sentences": 1
+ },
+ {
+  "id": "farm_panels",
+  "query": "Who installed solar panels?",
+  "context": "The Pellworth farm grows lavender on forty hectares. Its owner, Simon Achterberg, installed solar panels in 2022. Bees from the farm produce two tons of honey each summer. The farm exports lavender oil to Japan.",
+  "required": [
+   [
+    "Achterberg"
+   ]
+  ],
+  "foreign": [
+   "Japan",
+   "forty",
+   "honey",
+   "two tons"
+  ],
+  "sentences": 1
+ },
+ {
+  "id": "farm_honey",
+  "query": "How much honey do the bees produce each summer?",
+  "context": "The Pellworth farm grows lavender on forty hectares. Its owner, Simon Achterberg, installed solar panels in 2022. Bees from the farm produce two tons of honey each summer. The farm exports lavender oil to Japan.",
+  "required": [
+   [
+    "two tons"
+   ]
+  ],
+  "foreign": [
+   "2022",
+   "Japan",
+   "Simon",
+   "forty"
+  ],
+  "sentences": 1
+ },
+ {
+  "id": "chess_winner",
+  "query": "Who won the Velden chess tournament in 2018?",
+  "context": "Yusuf Karaman won the Velden chess tournament in 2018. He defeated Greta Lindholm in the final game. The tournament offers a prize of 9000 euros. Lindholm won the same tournament two years later.",
+  "required": [
+   [
+    "Karaman"
+   ]
+  ],
+  "foreign": [
+   "9000",
+   "two years"
+  ],
+  "sentences": 1
+ },
+ {
+  "id": "chess_prize",
+  "query": "What prize does the tournament offer?",
+  "context": "Yusuf Karaman won the Velden chess tournament in 2018. He defeated Greta Lindholm in the final game. The tournament offers a prize of 9000 euros. Lindholm won the same tournament two years later.",
+  "required": [
+   [
+    "9000"
+   ]
+  ],
+  "foreign": [
+   "2018",
+   "Yusuf",
+   "Karaman",
+   "Greta"
+  ],
+  "sentences": 1
+ },
+ {
+  "id": "chess_rematch",
+  "query": "Whom did Yusuf Karaman defeat in the final game?",
+  "context": "Yusuf Karaman won the Velden chess tournament in 2018. He defeated Greta Lindholm in the final game. The tournament offers a prize of 9000 euros. Lindholm won the same tournament two years later.",
+  "required": [
+   [
+    "Lindholm"
+   ]
+  ],
+  "foreign": [
+   "9000",
+   "two years"
+  ],
+  "sentences": 1
+ },
+ {
+  "id": "library_app_cost",
+  "query": "How much does a subscription cost?",
+  "context": "The Quillon application lets readers borrow audiobooks. Engineers at Brightmoor released the application in June 2029. A subscription costs four dollars per month. The application does not work without an internet connection.",
+  "required": [
+   [
+    "four dollars"
+   ]
+  ],
+  "foreign": [
+   "2029",
+   "Brightmoor",
+   "internet"
+  ],
+  "sentences": 1
+ },
+ {
+  "id": "library_app_release",
+  "query": "When did engineers release the application?",
+  "context": "The Quillon application lets readers borrow audiobooks. Engineers at Brightmoor released the application in June 2029. A subscription costs four dollars per month. The application does not work without an internet connection.",
+  "required": [
+   [
+    "June 2029"
+   ]
+  ],
+  "foreign": [
+   "four",
+   "internet",
+   "audiobooks"
+  ],
+  "sentences": 1
+ },
+ {
+  "id": "library_app_borrow",
+  "query": "What does the Quillon application let readers borrow?",
+  "context": "The Quillon application lets readers borrow audiobooks. Engineers at Brightmoor released the application in June 2029. A subscription costs four dollars per month. The application does not work without an internet connection.",
+  "required": [
+   [
+    "audiobooks"
+   ]
+  ],
+  "foreign": [
+   "2029",
+   "four",
+   "Brightmoor",
+   "internet"
+  ],
+  "sentences": 1
+ },
+ {
+  "id": "orchestra_two_birthplace",
+  "query": "Where was the conductor of the Aldane orchestra born?",
+  "context": "Mirela Stanciu conducts the Aldane orchestra. Mirela Stanciu was born in Cluj. The orchestra rehearses in a converted brewery. It has sixty musicians.",
+  "required": [
+   [
+    "Cluj"
+   ]
+  ],
+  "foreign": [
+   "sixty",
+   "brewery"
+  ],
+  "sentences": 2
+ },
+ {
+  "id": "orchestra_two_people",
+  "query": "Who conducts the orchestra and where does it rehearse?",
+  "context": "Mirela Stanciu conducts the Aldane orchestra. Mirela Stanciu was born in Cluj. The orchestra rehearses in a converted brewery. It has sixty musicians.",
+  "required": [
+   [
+    "Stanciu"
+   ],
+   [
+    "brewery"
+   ]
+  ],
+  "foreign": [
+   "sixty",
+   "Cluj"
+  ],
+  "sentences": 2
+ },
+ {
+  "id": "expedition_two_leader_date",
+  "query": "Who led the expedition and when did it reach the glacier?",
+  "context": "Captain Runa Solberg led the Vestfold expedition. The expedition reached the glacier on 3 August. Two sled dogs were injured. Mechanic Piet Vos repaired the radio.",
+  "required": [
+   [
+    "Solberg"
+   ],
+   [
+    "3 August",
+    "August 3"
+   ]
+  ],
+  "foreign": [
+   "dogs",
+   "radio",
+   "Vos"
+  ],
+  "sentences": 2
+ },
+ {
+  "id": "expedition_two_radio_dogs",
+  "query": "Who repaired the radio and what animals were injured?",
+  "context": "Captain Runa Solberg led the Vestfold expedition. The expedition reached the glacier on 3 August. Two sled dogs were injured. Mechanic Piet Vos repaired the radio.",
+  "required": [
+   [
+    "Vos"
+   ],
+   [
+    "dogs"
+   ]
+  ],
+  "foreign": [
+   "Solberg",
+   "August"
+  ],
+  "sentences": 2
+ },
+ {
+  "id": "reactor_two_use",
+  "query": "What does the reactor produce and what do hospitals use it for?",
+  "context": "The Helmont reactor produces medical isotopes. Hospitals use the isotopes to detect tumors. The reactor was restarted in 2027. Inspectors visit the site twice a year.",
+  "required": [
+   [
+    "isotopes"
+   ],
+   [
+    "tumors"
+   ]
+  ],
+  "foreign": [
+   "2027",
+   "twice"
+  ],
+  "sentences": 2
+ },
+ {
+  "id": "reactor_two_restart",
+  "query": "When was the reactor restarted and how often do inspectors visit?",
+  "context": "The Helmont reactor produces medical isotopes. Hospitals use the isotopes to detect tumors. The reactor was restarted in 2027. Inspectors visit the site twice a year.",
+  "required": [
+   [
+    "2027"
+   ],
+   [
+    "twice"
+   ]
+  ],
+  "foreign": [
+   "tumors",
+   "Hospitals"
+  ],
+  "sentences": 2
+ }
+]

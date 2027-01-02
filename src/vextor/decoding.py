@@ -55,11 +55,17 @@ DEFAULT_BEAM_WIDTH = 3
 DEFAULT_MAX_NEW_TOKENS = 30
 """Default generation budget in tokens (SPEC §6.2)."""
 
-DEFAULT_ALPHA_START = 0.9
-"""Default likelihood weight at the first decoding step (SPEC FR-DEC-4)."""
+DEFAULT_ALPHA_START = 0.3
+"""Default first-step likelihood weight with text guidance (SPEC FR-DEC-4)."""
 
-DEFAULT_ALPHA_END = 0.2
-"""Default likelihood weight at the last decoding step (SPEC FR-DEC-4)."""
+DEFAULT_ALPHA_END = 0.1
+"""Default last-step likelihood weight with text guidance (SPEC FR-DEC-4)."""
+
+GRAPH_ONLY_ALPHA_START = 0.9
+"""Default first-step likelihood weight of graph-only scoring (FR-DEC-4)."""
+
+GRAPH_ONLY_ALPHA_END = 0.2
+"""Default last-step likelihood weight of graph-only scoring (FR-DEC-4)."""
 
 DEFAULT_QUERY_WEIGHT = 0.50
 """Default weight of the query-alignment signal (SPEC FR-DEC-10)."""
@@ -152,8 +158,9 @@ class DecoderConfig:
 
     beam_width: int = DEFAULT_BEAM_WIDTH
     max_new_tokens: int = DEFAULT_MAX_NEW_TOKENS
-    alpha_start: float = DEFAULT_ALPHA_START
-    alpha_end: float = DEFAULT_ALPHA_END
+    #: ``None`` selects the default of the scoring mode (SPEC FR-DEC-4).
+    alpha_start: float | None = None
+    alpha_end: float | None = None
     collect_trace: bool = False
     context_grounding: bool = True
     query_weight: float = DEFAULT_QUERY_WEIGHT
@@ -165,6 +172,8 @@ class DecoderConfig:
     candidate_pool_multiplier: int = DEFAULT_CANDIDATE_POOL_MULTIPLIER
     evidence_token_injection: bool = True
     no_repeat_ngram_size: int = DEFAULT_NO_REPEAT_NGRAM_SIZE
+    #: Rank finished beams with the current alpha (SPEC FR-DEC-6, ADR-0017).
+    rescore_finished_beams: bool = True
 
     def __post_init__(self) -> None:
         """Validate every hyperparameter before any model call (SPEC ERR-1)."""
@@ -187,6 +196,8 @@ class DecoderConfig:
             "continuation_novelty_weight",
         ):
             value = getattr(self, name)
+            if value is None and name in ("alpha_start", "alpha_end"):
+                continue
             if not math.isfinite(value) or not WEIGHT_MIN <= value <= WEIGHT_MAX:
                 logger.error("config: invalid %s=%r", name, value)
                 raise ConfigurationError(f"{name} must be in [0, 1], got {value}")
@@ -208,6 +219,18 @@ class DecoderConfig:
                 f"got {self.candidate_pool_multiplier}"
             )
         logger.debug("config: validated %r", self)
+
+    def alpha_range(self, text_guidance: bool) -> tuple[float, float]:
+        """Resolve the first and last alpha for a scoring mode (FR-DEC-4)."""
+        start, end = (
+            (DEFAULT_ALPHA_START, DEFAULT_ALPHA_END)
+            if text_guidance
+            else (GRAPH_ONLY_ALPHA_START, GRAPH_ONLY_ALPHA_END)
+        )
+        return (
+            start if self.alpha_start is None else self.alpha_start,
+            end if self.alpha_end is None else self.alpha_end,
+        )
 
 
 @dataclass(frozen=True)
@@ -531,17 +554,19 @@ class VextorDecoder:
         prompt_ids = self._tokenizer.encode(self.build_prompt(context, query))
         logger.debug("decoder: prompt encoded to %d token ids", len(prompt_ids))
 
-        # FR-DEC-3: generated ids, LLM accumulation, and current rank.
-        beams: list[tuple[tuple[int, ...], float, float]] = [((), 0.0, 0.0)]
+        # FR-DEC-3: generated ids, LLM accumulation, current rank, and the
+        # semantic potential behind that rank.
+        beams: list[tuple[tuple[int, ...], float, float, float]] = [((), 0.0, 0.0, 0.0)]
 
         trace_steps: list[StepTrace] = []
+        alpha_start, alpha_end = config.alpha_range(use_local_text)
 
         for step in range(config.max_new_tokens):
             # FR-DEC-4: alpha schedule.
             progress = (
                 step / (config.max_new_tokens - 1) if config.max_new_tokens > 1 else 1
             )
-            alpha = config.alpha_start - (config.alpha_start - config.alpha_end) * progress
+            alpha = alpha_start - (alpha_start - alpha_end) * progress
             logger.debug(
                 "decoder: step %d/%d alpha=%.4f beams=%d",
                 step,
@@ -550,13 +575,15 @@ class VextorDecoder:
                 len(beams),
             )
 
-            all_candidates: list[tuple[tuple[int, ...], float, float]] = []
+            all_candidates: list[tuple[tuple[int, ...], float, float, float]] = []
             step_candidates: list[CandidateTrace] = []
 
-            for generated_seq, llm_total, score in beams:
+            for generated_seq, llm_total, score, semantic in beams:
                 # FR-DEC-6: finished beams are carried over unchanged.
                 if self._is_terminal_sequence(generated_seq):
-                    all_candidates.append((generated_seq, llm_total, score))
+                    if config.rescore_finished_beams and use_local_text:
+                        score = _potential_score(alpha, llm_total, len(generated_seq), semantic)
+                    all_candidates.append((generated_seq, llm_total, score, semantic))
                     continue
 
                 # FR-DEC-7: candidate proposal over the full-vocabulary softmax.
@@ -704,10 +731,9 @@ class VextorDecoder:
                             )
                     new_llm_total = llm_total + llm_score
                     if use_local_text:
-                        normalized_llm = new_llm_total / (
-                            len(hypothetical_seq) ** LLM_LENGTH_EXPONENT
+                        new_score = _potential_score(
+                            alpha, new_llm_total, len(hypothetical_seq), semantic_score
                         )
-                        new_score = alpha * normalized_llm + (1 - alpha) * semantic_score
                     else:
                         # Keep graph-only injected test doubles and legacy compatibility
                         # behavior stable when no text representation is available.
@@ -720,7 +746,9 @@ class VextorDecoder:
                                        context_score, soft_support_score, evidence_precision_score,
                                        completion_score, incremental_novelty_score, evidence_injected)
                     )
-                    all_candidates.append((hypothetical_seq, new_llm_total, new_score))
+                    all_candidates.append(
+                        (hypothetical_seq, new_llm_total, new_score, semantic_score)
+                    )
                     valid_candidates_in_beam += 1
 
             # FR-DEC-12: state-space pruning / token reinjection (stable sort).
@@ -735,7 +763,7 @@ class VextorDecoder:
                 valid_candidates_in_beam,
                 len(step_candidates) - valid_candidates_in_beam,
             )
-            for rank, (sequence, _, beam_score) in enumerate(beams):
+            for rank, (sequence, _, beam_score, _) in enumerate(beams):
                 logger.debug(
                     "decoder: step %d beam %d score=%.6f text=%r",
                     step,
@@ -751,9 +779,9 @@ class VextorDecoder:
                         alpha=alpha,
                         candidates=tuple(step_candidates),
                         winning_texts=tuple(
-                            self._tokenizer.decode(seq) for seq, _, _ in beams
+                            self._tokenizer.decode(seq) for seq, _, _, _ in beams
                         ),
-                        winning_scores=tuple(score for _, _, score in beams),
+                        winning_scores=tuple(score for _, _, score, _ in beams),
                     )
                 )
 
@@ -761,7 +789,7 @@ class VextorDecoder:
             # in a stop token; an empty beam does not block termination
             # (prototype semantics: only non-empty, non-stop beams do).
             if all(
-                not seq or self._is_terminal_sequence(seq) for seq, _, _ in beams
+                not seq or self._is_terminal_sequence(seq) for seq, _, _, _ in beams
             ):
                 logger.debug("decoder: early stop at step %d (all beams terminal)", step)
                 break
@@ -834,6 +862,14 @@ class VextorDecoder:
             completion_score=final_completion_score,
             incremental_novelty_score=final_incremental_novelty_score,
         )
+
+
+def _potential_score(
+    alpha: float, llm_total: float, length: int, semantic_score: float
+) -> float:
+    """Length-normalized likelihood blended with semantics (SPEC FR-DEC-10)."""
+    normalized_llm: float = llm_total / length**LLM_LENGTH_EXPONENT
+    return alpha * normalized_llm + (1 - alpha) * semantic_score
 
 
 def _logsumexp(x: npt.NDArray[np.floating]) -> float:

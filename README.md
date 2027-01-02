@@ -137,7 +137,7 @@ result = decoder.generate(
         "This engine allowed ships to travel without fuel."
     ),
     query="Who invented the Quantum-Flux Engine?",
-    config=DecoderConfig(beam_width=3, max_new_tokens=20, alpha_start=0.8),
+    config=DecoderConfig(beam_width=3, max_new_tokens=20),
 )
 print(result.text)
 ```
@@ -261,7 +261,8 @@ The main fields of `DecoderConfig`:
 |---|---|---|
 | `beam_width` | 3 | Answer branches kept at each step |
 | `max_new_tokens` | 30 | Maximum length of the answer, in tokens |
-| `alpha_start`, `alpha_end` | 0.9, 0.2 | Weight of the model's likelihood at the first and last step |
+| `alpha_start`, `alpha_end` | 0.3, 0.1 | Weight of the model's likelihood at the first and last step (0.9, 0.2 if `context_grounding=False`) |
+| `rescore_finished_beams` | `True` | Compare finished and growing answers with the same weight |
 | `candidate_pool_multiplier` | 4 | Candidates examined per branch: `beam_width ×` this value |
 | `context_grounding` | `True` | Use the context sentences as a semantic signal |
 | `evidence_token_injection` | `True` | Also consider the next token of the most relevant sentence |
@@ -278,6 +279,7 @@ What is available today is development evidence:
 
 - **Graph extraction:** precision 0.864, recall 0.760 and F1 0.809 on a small hand-labeled corpus kept separate from development ([corpus](tests/characterization/heldout_corpus.py)).
 - **Guided GPT-2 answers:** a manual review of 20 questions, including the wrong and incomplete answers ([report](docs/evaluation-general-guidance.md)).
+- **Current default guidance:** answers to 30 questions on 11 invented texts, before and after the 11.1.0 change ([report](docs/evaluation-finished-beams.md)).
 
 ### Research objectives
 

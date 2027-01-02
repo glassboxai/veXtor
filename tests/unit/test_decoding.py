@@ -71,7 +71,10 @@ class TestConfigurationValidation:
     def test_defaults_match_specification(self) -> None:
         config = DecoderConfig()
         assert (config.beam_width, config.max_new_tokens) == (3, 30)
-        assert (config.alpha_start, config.alpha_end) == (0.9, 0.2)
+        assert (config.alpha_start, config.alpha_end) == (None, None)
+        assert config.alpha_range(text_guidance=True) == (0.3, 0.1)
+        assert config.alpha_range(text_guidance=False) == (0.9, 0.2)
+        assert config.rescore_finished_beams is True
         assert config.context_grounding is True
         assert config.query_weight == 0.50
         assert config.context_weight == 0.25
@@ -281,7 +284,7 @@ class TestDecodingBehavior:
         assert len(traced.trace) == scenario.model.calls - calls_before
         first_step = traced.trace[0]
         assert first_step.step == 0
-        assert first_step.alpha == pytest.approx(config.alpha_start)
+        assert first_step.alpha == pytest.approx(config.alpha_range(text_guidance=True)[0])
         filtered = [c for c in first_step.candidates if c.filtered]
         assert {c.filter_reason for c in filtered} == {"forbidden_start_word"}
         assert {c.token for c in filtered} == {" What", " Who"}
@@ -290,12 +293,15 @@ class TestDecodingBehavior:
 class TestAlphaSchedule:
     def test_alpha_decays_linearly(self) -> None:
         scenario = _decoder_for(scenarios.scenario_max_new_tokens_cutoff)
-        config = DecoderConfig(collect_trace=True, **scenario.kwargs)
+        config = DecoderConfig(
+            # Likelihood-led values, so that the scenario uses its whole budget.
+            alpha_start=0.9, alpha_end=0.2, collect_trace=True, **scenario.kwargs
+        )
         result = scenario.decoder.generate(scenario.context, scenario.query, config)
         assert result.trace is not None
         alphas = [step.alpha for step in result.trace]
-        assert alphas[0] == pytest.approx(config.alpha_start)
-        assert alphas[-1] == pytest.approx(config.alpha_end)
+        assert alphas[0] == pytest.approx(0.9)
+        assert alphas[-1] == pytest.approx(0.2)
         assert alphas == sorted(alphas, reverse=True)
 
 
